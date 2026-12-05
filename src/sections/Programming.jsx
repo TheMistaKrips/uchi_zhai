@@ -53,7 +53,7 @@ export default function Programming() {
             </motion.div>
           </AnimatePresence>
 
-          <div className="grid gap-[84px] pt-[84px] md:grid-cols-3 md:gap-[18px] md:pt-[70px] lg:gap-3 xl:gap-[18px]">
+          <div className={`grid content-start gap-[84px] pt-[84px] md:gap-x-[18px] md:gap-y-[96px] md:pt-[70px] lg:gap-x-3 xl:gap-x-[18px] ${modules.length === 4 ? 'md:grid-cols-2' : 'md:grid-cols-3'}`}>
             <AnimatePresence mode="popLayout">
               {modules.map((m, i) => (
                 <motion.div

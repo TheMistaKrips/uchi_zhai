@@ -1,20 +1,25 @@
-// Отправка заявок. Бэкенд (Vercel Function /api/leads → Telegram-бот + статистика в админке)
-// подключим следующим шагом. Пока VITE_LEADS_URL не задан, работает демо-режим:
-// заявка сохраняется в localStorage браузера, чтобы показ сайта проходил без ошибок.
-const LEADS_URL = import.meta.env.VITE_LEADS_URL
+// Отправка заявок: POST /api/leads → сохраняется для админки и уходит в Telegram.
+// Если сервер не отвечает на этот адрес (например, статический предпросмотр без функций),
+// заявка сохраняется в localStorage браузера (демо-режим), чтобы показ сайта проходил без ошибок.
+const LEADS_URL = import.meta.env.VITE_LEADS_URL || '/api/leads'
 
 export async function submitLead(lead) {
-  const payload = { ...lead, createdAt: new Date().toISOString(), page: location.href }
-  if (!LEADS_URL) {
+  const payload = { ...lead, page: location.href }
+  let res
+  try {
+    res = await fetch(LEADS_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+  } catch {
+    throw new Error('Нет связи. Проверьте интернет или позвоните нам.')
+  }
+  if (res.status === 404 || res.status === 405) {
     const saved = JSON.parse(localStorage.getItem('demoLeads') || '[]')
-    saved.push(payload)
+    saved.push({ ...payload, createdAt: new Date().toISOString() })
     localStorage.setItem('demoLeads', JSON.stringify(saved))
-    await new Promise((r) => setTimeout(r, 600))
     return { ok: true, demo: true }
   }
-  const res = await fetch(LEADS_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
-  if (!res.ok) throw new Error('Не удалось отправить заявку')
-  return res.json().catch(() => ({ ok: true }))
+  const data = await res.json().catch(() => ({}))
+  if (!res.ok) throw new Error(data.error || 'Не удалось отправить заявку')
+  return data
 }
 
 // Простая маска телефона: +7 999 123-45-67

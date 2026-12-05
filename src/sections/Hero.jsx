@@ -3,7 +3,7 @@ import { useContent } from '../data/ContentContext'
 import { useSignup } from '../lib/signup'
 import { isSeason } from '../lib/season'
 import Header from '../components/Header'
-import Robot from '../components/Robot'
+import HeroMedia from '../components/HeroMedia'
 import { FirBranch, Garland, Snow } from '../components/Seasonal'
 
 const pillStyles = [
@@ -32,7 +32,7 @@ export default function Hero() {
 
       <div className="container-x relative z-10 mt-2 grid grid-cols-[150px_minmax(0,1fr)] items-center gap-x-2 gap-y-4 sm:grid-cols-[220px_minmax(0,1fr)] md:mt-10 lg:mt-[50px] lg:grid-cols-[400px_minmax(0,1fr)] lg:gap-[40px] xl:grid-cols-[500px_minmax(0,1fr)] xl:gap-[50px]">
         <motion.div {...(reduce ? {} : { initial: { opacity: 0, scale: 0.8 }, animate: { opacity: 1, scale: 1 }, transition: { type: 'spring', stiffness: 120, damping: 14 } })} className="lg:row-span-2">
-          <Robot id="hero-rb" className="w-full max-w-[500px] max-lg:[&_.rb-bubble]:hidden" />
+          <HeroMedia media={hero.media} winter={winter} className="w-full max-w-[500px]" />
         </motion.div>
 
         <div className="flex flex-col gap-[22px] lg:row-span-2">

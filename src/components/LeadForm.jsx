@@ -20,10 +20,10 @@ export function useLeadForm(extra = () => ({})) {
     if (!agree) return setErr('Нужно согласие на обработку персональных данных')
     setErr(''); setStatus('sending')
     try {
-      await submitLead({ name: name.trim(), phone, age, ...extra() })
+      await submitLead({ name: name.trim(), phone, age, agree: true, ...extra() })
       setStatus('done')
-    } catch {
-      setStatus('error'); setErr('Не получилось отправить. Позвоните нам, пожалуйста.')
+    } catch (e2) {
+      setStatus('error'); setErr(e2?.message || 'Не получилось отправить. Позвоните нам, пожалуйста.')
     }
   }
   const reset = () => { setName(''); setPhone(''); setAge(''); setAgree(false); setStatus('idle'); setErr('') }

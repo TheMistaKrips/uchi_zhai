@@ -95,3 +95,42 @@
   .snow { display: none; }
   .float-ic, .lvl-shine, .lvl-orb { animation: none; }
 }
+
+/* ——— Админка ——— */
+@layer components {
+  .a-input {
+    width: 100%; min-height: 56px; box-sizing: border-box; border-radius: 16px; border: 2px solid var(--color-line);
+    background: #fff; padding: 0 16px; font: 700 18px var(--font-sans); color: var(--color-ink);
+  }
+  .a-input:focus { border-color: var(--color-brand); outline: none; }
+  .a-area { padding: 12px 16px; line-height: 1.45; resize: vertical; font-weight: 600; }
+  select.a-input { cursor: pointer; }
+  .a-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 56px; padding: 0 26px;
+    border-radius: 999px; border: 0; cursor: pointer; font: 900 18px var(--font-sans); background: var(--color-brand); color: #fff;
+    text-decoration: none; transition: background .15s, transform .15s;
+  }
+  .a-btn:hover { background: var(--color-brand-dark); }
+  .a-btn:disabled { opacity: .55; cursor: default; }
+  .a-btn-red { background: var(--color-brand); color: #fff; }
+  .a-btn-dark { background: var(--color-ink); color: #fff; }
+  .a-btn-dark:hover { background: #2c2c33; }
+  .a-btn-light { background: #fff; color: var(--color-ink); box-shadow: inset 0 0 0 2px #e1e1e7; }
+  .a-btn-light:hover { background: #f4f4f7; }
+  .a-btn-green { background: #1f9d4d; }
+  .a-btn-green:hover { background: #17803e; }
+  .a-btn-sm {
+    min-height: 42px; padding: 0 14px; border-radius: 12px; border: 2px solid #e1e1e7; background: #fff; cursor: pointer;
+    font: 800 15px var(--font-sans); color: var(--color-ink);
+  }
+  .a-btn-sm:hover:not(:disabled) { border-color: #b9b9c4; }
+  .a-btn-sm:disabled { opacity: .4; cursor: default; }
+  .a-btn-sm-red { border-color: #FFB3AE; background: #FFF0EE; color: #B8141A; }
+  .a-btn-add {
+    min-height: 60px; border-radius: 20px; border: 3px dashed #c4c5cf; background: transparent; cursor: pointer;
+    font: 900 18px var(--font-sans); color: var(--color-ink);
+  }
+  .a-btn-add:hover { border-color: var(--color-brand); color: var(--color-brand); }
+  .a-toast { animation: a-toast .25s ease-out; }
+}
+@keyframes a-toast { from { opacity: 0; transform: translate(-50%, -12px); } to { opacity: 1; transform: translate(-50%, 0); } }

@@ -2,13 +2,16 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useContent } from '../data/ContentContext'
 import { useSignup } from '../lib/signup'
+import { holidaysActive } from '../lib/season'
 import { formatPrice, formatWhen, upcoming } from '../lib/format'
 import { CloseIcon } from './Icons'
 import { Agree, FormError, Success, ages, useLeadForm } from './LeadForm'
 
 export default function SignupModal() {
   const s = useSignup()
-  const { masterClasses, courseOptions, popup } = useContent()
+  const { masterClasses, courseOptions: baseOptions, popup, holidays } = useContent()
+  const hCourse = holidaysActive(holidays) && holidays.course
+  const courseOptions = hCourse && !baseOptions.includes(hCourse) ? [hCourse, ...baseOptions] : baseOptions
   const items = upcoming(masterClasses.items)
   const [mode, setMode] = useState('mk')
   const [mk, setMk] = useState(null)
@@ -28,7 +31,7 @@ export default function SignupModal() {
   useEffect(() => {
     if (!popup?.delaySeconds || sessionStorage.getItem('popupShown')) return
     const t = setTimeout(() => {
-      if (!document.querySelector('[role=dialog]')) { sessionStorage.setItem('popupShown', '1'); s.open({ mode: 'mk' }) }
+      if (!document.querySelector('[role=dialog]') && !location.pathname.startsWith('/admin')) { sessionStorage.setItem('popupShown', '1'); s.open({ mode: 'mk' }) }
     }, popup.delaySeconds * 1000)
     return () => clearTimeout(t)
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -116,7 +119,7 @@ export default function SignupModal() {
                           ))}
                         </div>
                         <div className="rounded-[14px] bg-[#FFF8E1] px-3 py-2.5 text-[13px] font-bold text-[#5a4300] md:rounded-2xl md:px-4 md:py-3 md:text-[15px]">
-                          {course === 'Пока не знаю' ? 'Ничего страшного! Позвоним, расскажем про все направления и поможем выбрать.' : `Отметим «${course}» в заявке. Можно будет записаться на пробное занятие.`}
+                          {course === 'Пока не знаю' ? 'Ничего страшного! Позвоним, расскажем про все направления и поможем выбрать.' : course === hCourse ? `Отметим «${course}» в заявке. Перезвоним, расскажем подробности и забронируем место.` : `Отметим «${course}» в заявке. Можно будет записаться на пробное занятие.`}
                         </div>
                       </motion.div>
                     )}
