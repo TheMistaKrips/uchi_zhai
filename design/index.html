@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>УчиЗнай — макет</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: тёплый, игривый, уверенный — детский центр, куда хочется вернуться.
+   IDEA: новогодняя гирлянда и игрушечные 3D-кубики из логотипа: сайт как витрина с подарками-знаниями.
+   PICTURE: робот-маскот «Знайка» в шапке Деда Мороза среди парящих 3D-кубиков; на карточках — объёмные иллюстрации.
+   COLOUR and TYPE: белый фон, красный #E52521 главный, чёрный #141414 опорный, жёлтые огоньки гирлянды как искры. Unbounded + Nunito.
+   LAYOUT: широкие полосы с большими скруглениями; админка — крупная, спокойная, с подсказками и предпросмотром. */
+:root{color-scheme:light;--red:#E52521;--red2:#B8141A;--ink:#141414;--ink2:#2a2a2d;--mut:#5d5d66;--bg:#fff;--soft:#FFF0EE;--line:#ececf0;--yel:#FFC531;--ok:#1f8a4c;--r:28px}
+:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Nunito,sans-serif;margin:0;line-height:1.08;text-wrap:balance;font-weight:800}
+h2{font-size:clamp(28px,4vw,46px)}h3{font-size:20px;font-weight:600}
+p{margin:0}a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;border:0;background:var(--red);color:#fff;font-weight:800;font-size:17px;cursor:pointer;text-decoration:none;transition:transform .15s,background .15s;white-space:nowrap}
+.btn:hover{background:var(--red2);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.btn.white{background:#fff;color:var(--red)}.btn.white:hover{background:var(--soft)}
+.btn.dark{background:var(--ink)}.btn.dark:hover{background:#000}
+.btn.sm{min-height:44px;padding:0 18px;font-size:15px}
+:focus-visible{outline:3px solid #2f6bff;outline-offset:3px}
+.ico{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;background:var(--soft);color:var(--red2);font-weight:800;font-size:14px}
+.todo{border:2px dashed #e6a2a0;background:#fff7f6;color:#9a2a26;border-radius:10px;padding:2px 8px;font-size:13px;font-weight:700}
+/* header */
+.hdr{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hdr .wrap{display:flex;align-items:center;gap:20px;height:76px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo img{width:50px;height:50px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--red)}
+.wm{font-family:Unbounded;font-weight:800;font-size:22px;letter-spacing:-.5px}.wm b{color:var(--red)}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{white-space:nowrap;padding:10px 10px;border-radius:12px;text-decoration:none;font-weight:700;font-size:16px}
+.nav a:hover{background:var(--soft);color:var(--red2)}
+.hphone{font-weight:800;text-decoration:none;white-space:nowrap}
+.burger{display:none;margin-left:auto;width:48px;height:48px;border-radius:14px;border:0;background:var(--soft);cursor:pointer}
+.mnav{display:none}
+@media(max-width:1180px){.nav,.hphone{display:none}.burger{display:grid;place-items:center}.hdr .btn{display:none}
+.mnav.open{display:grid;gap:4px;padding:8px 16px 18px;border-top:1px solid var(--line)}.mnav a{padding:14px;border-radius:14px;background:#fafafa;font-weight:800;text-decoration:none}}
+.garland{height:34px;margin-top:-1px;position:relative;z-index:2;pointer-events:none}
+.garland svg{width:100%;height:34px;display:block}
+.bulb{animation:tw 2.4s infinite}
+@keyframes tw{50%{opacity:.35}}
+#snow{position:absolute;inset:0;pointer-events:none;z-index:1}
+/* hero */
+.hero{position:relative;overflow:hidden;padding:20px 0 70px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:30px;align-items:center;position:relative;z-index:2}
+.hero h1{font-size:clamp(34px,5.2vw,64px);letter-spacing:-1px}
+.hero h1 em{font-style:normal;color:var(--red)}
+.lead{font-size:20px;margin:22px 0 10px;font-weight:700}
+.sub{color:var(--mut);max-width:520px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 24px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{padding:8px 14px;border-radius:999px;background:#f5f5f7;font-weight:700;font-size:14px}
+.stage{position:relative;aspect-ratio:1/1;max-width:560px;width:100%;justify-self:center}
+.stage>svg{width:100%;height:100%;overflow:visible}
+.float{animation:fl 5s ease-in-out infinite}.float.d2{animation-delay:-1.6s}.float.d3{animation-delay:-3.2s}
+@keyframes fl{50%{transform:translateY(-12px)}}
+@media(prefers-reduced-motion:reduce){.float,.bulb{animation:none}html{scroll-behavior:auto}}
+.addr{display:flex;align-items:center;gap:10px;color:var(--mut);font-weight:700;font-size:15px}
+/* sections */
+.band{padding:clamp(48px,6vw,90px) 0}
+.red{background:var(--red);color:#fff;border-radius:48px 48px 0 0}
+.ink{background:var(--ink);color:#fff}
+.shead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:34px}
+.shead p{max-width:440px;opacity:.85}
+.mks{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 18px;scrollbar-width:thin}
+.mk{scroll-snap-align:start;flex:0 0 290px;background:#fff;color:var(--ink);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+.mk .pv{height:170px;display:grid;place-items:center;position:relative}
+.mk .pv svg{width:150px;height:150px}
+.mk .date{position:absolute;left:12px;top:12px;background:#fff;border-radius:14px;padding:6px 12px;font-weight:800;font-size:14px;line-height:1.2;text-align:center}
+.mk .date b{display:block;font-family:Unbounded;font-size:22px;color:var(--red)}
+.mk .bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.mk h3{font-size:17px}.mk p{font-size:15px;color:var(--mut);flex:1}
+.mk .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}
+.price{font-family:Unbounded;font-weight:800;font-size:19px;white-space:nowrap}
+.navbtns{display:flex;gap:8px}
+.rbtn{width:52px;height:52px;border-radius:50%;border:2px solid rgba(255,255,255,.6);background:transparent;color:#fff;cursor:pointer;display:grid;place-items:center}
+.rbtn:hover{background:#fff;color:var(--red)}
+.dirs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.dir{background:#f7f7f9;border-radius:24px;padding:18px 20px 22px;display:flex;flex-direction:column;gap:8px;transition:transform .2s,box-shadow .2s;cursor:pointer;border:0;text-align:left}
+.dir:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(229,37,33,.14);background:#fff}
+.dir svg{width:110px;height:100px;align-self:flex-start}
+.dir p{font-size:15px;color:var(--mut)}
+.dir.big{grid-column:span 2;background:var(--soft);display:grid;grid-template-columns:170px 1fr;align-content:center;column-gap:20px}.dir.big svg{grid-row:span 2;width:170px;height:160px}.dir.big h3{font-size:26px;align-self:end}
+@media(max-width:980px){.dirs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.dirs{grid-template-columns:minmax(0,1fr)}.dir.big{grid-column:auto;display:flex}}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.tab{min-height:52px;padding:0 22px;border-radius:999px;border:2px solid #3a3a3f;background:transparent;color:#fff;font-weight:800;cursor:pointer;font-size:17px}
+.tab small{opacity:.6;font-weight:600;margin-left:6px}
+.tab[aria-selected=true]{background:#fff;color:var(--ink);border-color:#fff}
+.lvl{display:grid;grid-template-columns:320px minmax(0,1fr);gap:28px}
+.lvl .info{background:var(--red);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:14px}
+.lvl .info h3{font-size:34px;font-weight:800}
+.lvl .info ul{margin:0;padding-left:20px}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.mod{background:#fff;color:var(--ink);border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:8px;position:relative}
+.mod svg{width:120px;height:110px;margin:-6px 0 0 -6px}
+.mod .n{position:absolute;right:18px;top:18px;font-family:Unbounded;font-weight:800;color:#e9e9ee;font-size:30px}
+.mod ul{margin:4px 0 0;padding-left:18px;color:var(--mut);font-size:15px}
+.mod .les{font-size:14px;font-weight:800;color:var(--red)}
+@media(max-width:900px){.lvl{grid-template-columns:minmax(0,1fr)}}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
+.step{background:#f7f7f9;border-radius:24px;padding:24px}
+.step b{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--red);color:#fff;font-family:Unbounded;margin-bottom:14px}
+.step p{color:var(--mut);font-size:15px;margin-top:6px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+.why{display:grid;grid-template-columns:1.1fr 1fr;gap:24px}
+.quote{background:var(--ink);color:#fff;border-radius:var(--r);padding:36px;display:flex;flex-direction:column;gap:18px;justify-content:center}
+.quote p{font-size:22px;font-weight:700}
+.perks{display:grid;gap:12px}
+.perk{display:flex;gap:14px;align-items:flex-start;background:#f7f7f9;border-radius:20px;padding:18px}
+.perk .ic{width:46px;height:46px;border-radius:14px;background:var(--red);color:#fff;display:grid;place-items:center;flex:none}
+.perk p{color:var(--mut);font-size:15px}
+@media(max-width:900px){.why{grid-template-columns:minmax(0,1fr)}}
+.promo{background:var(--red);color:#fff;border-radius:var(--r);padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:1fr 1.3fr;gap:30px;align-items:center;overflow:hidden}
+.promo svg{width:100%;max-width:320px}
+.prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px 0}
+.prices div{background:rgba(255,255,255,.14);border-radius:18px;padding:14px}
+.prices b{display:block;font-family:Unbounded;font-size:22px}
+.prices s{opacity:.7}
+.prices small{display:block;opacity:.9;font-size:14px}
+@media(max-width:800px){.promo{grid-template-columns:minmax(0,1fr)}.prices{grid-template-columns:minmax(0,1fr)}}
+.team,.revs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.tm{border-radius:24px;background:#f7f7f9;padding:16px;display:flex;flex-direction:column;gap:6px}
+.ph{aspect-ratio:1;border-radius:18px;background:repeating-linear-gradient(45deg,#f0f0f3 0 12px,#e9e9ee 12px 24px);display:grid;place-items:center;color:#8a8a94;font-weight:800;font-size:14px;text-align:center;padding:10px}
+.revs{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rv{border:2px dashed #e1e1e7;border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:10px;color:#8a8a94}
+.gal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:150px;gap:12px}
+.gal div{border-radius:20px;display:grid;place-items:center}.gal div:nth-child(1){grid-column:span 2;grid-row:span 2}.gal div:nth-child(4){grid-column:span 2}
+.gal svg{width:70%;height:80%}
+@media(max-width:900px){.team{grid-template-columns:repeat(2,minmax(0,1fr))}.revs{grid-template-columns:minmax(0,1fr)}.gal{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.faq{display:grid;gap:10px;max-width:860px}
+.faq details{background:#f7f7f9;border-radius:20px;padding:0 22px}
+.faq summary{cursor:pointer;font-weight:800;padding:20px 0;list-style:none;display:flex;justify-content:space-between;gap:12px;font-size:18px}
+.faq summary::after{content:"+";font-family:Unbounded;color:var(--red);font-size:24px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{padding:0 0 20px;color:var(--mut)}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.card{background:#fff;color:var(--ink);border-radius:var(--r);padding:clamp(22px,3vw,36px)}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field label{font-weight:800;font-size:15px}
+.field input,.field select,.field textarea{min-height:54px;border-radius:16px;border:2px solid #e3e3e8;padding:12px 16px;font-size:17px;background:#fff;width:100%}
+.field textarea{min-height:110px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--red);outline:none}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:15px;margin:6px 0 18px;cursor:pointer}
+.check input{width:24px;height:24px;accent-color:var(--red);flex:none;margin-top:1px}
+.clist{display:grid;gap:12px}
+.ci{display:flex;gap:14px;align-items:center;padding:16px 18px;border-radius:20px;background:rgba(255,255,255,.12);text-decoration:none;color:#fff;font-weight:800;font-size:18px}
+.ci:hover{background:rgba(255,255,255,.22)}
+.ci .ic{width:46px;height:46px;border-radius:14px;background:#fff;color:var(--red);display:grid;place-items:center;flex:none}
+.ci small{display:block;font-weight:600;opacity:.8;font-size:14px}
+@media(max-width:900px){.contact{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--ink);color:#d9d9de;padding:44px 0 30px;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
+footer .wm{color:#fff}
+/* modal */
+.ov{position:fixed;inset:0;background:rgba(20,20,20,.55);z-index:80;display:none;place-items:center;padding:16px;backdrop-filter:blur(3px)}
+.ov.open{display:grid}body:has(.ov.open){overflow:hidden}
+.modal{background:#fff;border-radius:32px;width:min(680px,100%);max-height:calc(100vh - 32px);overflow:auto;position:relative;animation:pop .25s ease}
+@keyframes pop{from{transform:scale(.96);opacity:0}}
+.mhead{background:var(--red);color:#fff;padding:28px 30px 24px;position:relative;overflow:hidden}
+.mhead h2{font-size:28px;position:relative}
+.mhead p{position:relative;margin-top:8px;opacity:.9}
+.x{position:absolute;right:16px;top:16px;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.2);color:#fff;cursor:pointer;display:grid;place-items:center;z-index:2}
+.mbody{padding:24px 30px 30px}
+.pick{display:grid;gap:8px;margin-bottom:18px;max-height:260px;overflow:auto;padding:2px}
+.pick label{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;border:2px solid #ececf0;cursor:pointer}
+.pick label:has(input:checked){border-color:var(--red);background:var(--soft)}
+.pick input{width:22px;height:22px;accent-color:var(--red);flex:none}
+.pick .t{flex:1;font-weight:800;line-height:1.3}.pick .t small{display:block;color:var(--mut);font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.two{grid-template-columns:minmax(0,1fr)}}
+.done{text-align:center;padding:40px 30px}
+.done .big{width:84px;height:84px;border-radius:50%;background:#e7f6ed;color:var(--ok);display:grid;place-items:center;margin:0 auto 18px}
+/* switcher */
+.sw{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:90;background:var(--ink);border-radius:999px;padding:6px;display:flex;gap:4px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.sw a{color:#fff;text-decoration:none;font-weight:800;padding:10px 18px;border-radius:999px;font-size:15px}
+.sw a.on{background:#fff;color:var(--ink)}
+/* ===== ADMIN ===== */
+#admin{display:none;min-height:100vh;background:#f4f4f7;font-size:18px}
+.adm{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:100vh}
+.side{background:#fff;border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh;overflow:auto}
+.side .logo{padding:0 10px 18px}
+.side button{display:flex;align-items:center;gap:14px;min-height:56px;padding:0 16px;border-radius:16px;border:0;background:transparent;font-weight:800;font-size:17px;cursor:pointer;text-align:left}
+.side button:hover{background:#f6f6f8}
+.side button[aria-current=true]{background:var(--red);color:#fff}
+.side .cnt{margin-left:auto;background:var(--red);color:#fff;border-radius:999px;padding:2px 10px;font-size:14px}
+.side button[aria-current=true] .cnt{background:#fff;color:var(--red)}
+.main{padding:28px clamp(16px,3vw,44px) 110px}
+.top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:22px}
+.top h1{font-size:clamp(26px,3vw,36px)}
+.top p{color:var(--mut);margin-top:6px}
+.hint{display:flex;gap:14px;background:#fff8e1;border:2px solid #ffe08a;border-radius:20px;padding:16px 18px;margin-bottom:22px;font-size:17px}
+.hint .ico{color:#a26a00;margin-top:2px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:20px}
+.tile{background:#fff;border-radius:24px;padding:22px}
+.tile b{display:block;font-family:Unbounded;font-size:40px;margin:6px 0 2px}
+.tile small{color:var(--mut)}
+.grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+.box{background:#fff;border-radius:24px;padding:22px}
+.box h3{margin-bottom:14px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:180px;padding-top:10px}
+.bars div{flex:1;background:var(--red);border-radius:8px 8px 3px 3px;position:relative;min-height:4px}
+.bars div:last-child{background:var(--ink)}
+.bl{display:flex;gap:6px;font-size:12px;color:var(--mut);margin-top:6px}.bl span{flex:1;text-align:center}
+.qa{display:grid;gap:10px}
+.qa .btn{justify-content:flex-start;min-height:60px;font-size:18px;border-radius:18px;white-space:normal;text-align:left;padding:10px 22px}
+@media(max-width:1000px){.adm{grid-template-columns:minmax(0,1fr)}.side{position:static;height:auto;flex-direction:row;overflow-x:auto;padding:12px}.side .logo{display:none}.side button{flex:none}.tiles,.grid2{grid-template-columns:minmax(0,1fr)}}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.fb{min-height:48px;padding:0 18px;border-radius:999px;border:2px solid #e1e1e7;background:#fff;font-weight:800;cursor:pointer}
+.fb[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.apps{display:grid;gap:12px}
+.app{background:#fff;border-radius:22px;padding:18px 20px;display:grid;grid-template-columns:110px minmax(0,1.2fr) minmax(0,1fr) 210px;gap:16px;align-items:center}
+.app .when{color:var(--mut);font-weight:700;font-size:15px}
+.app .who b{display:block;font-size:19px}.app .who a{font-weight:800;color:var(--red2);text-decoration:none}
+.app select{min-height:52px;border-radius:14px;border:2px solid #e3e3e8;padding:0 12px;font-weight:800;background:#fff;width:100%}
+.st-new{background:#fff1f0 !important;border-color:#ffb3ae !important;color:var(--red2)}
+.st-work{background:#fff8e1 !important;border-color:#ffe08a !important}
+.st-ok{background:#e7f6ed !important;border-color:#9fd9b6 !important;color:var(--ok)}
+.nw{display:inline-block;background:var(--red);color:#fff;border-radius:999px;font-size:12px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}}
+.alist{display:grid;gap:12px}
+.ai{background:#fff;border-radius:22px;padding:14px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.ai .thumb{width:96px;height:96px;border-radius:18px;display:grid;place-items:center;flex:none;overflow:hidden}
+.ai .thumb svg{width:80px;height:80px}.ai .thumb img{width:100%;height:100%;object-fit:cover}
+.ai .t{flex:1 1 220px}.ai .t b{display:block;font-size:19px}.ai .t span{color:var(--mut)}
+.ai .acts{display:flex;gap:8px;flex-wrap:wrap}
+.abtn{min-height:50px;padding:0 18px;border-radius:14px;border:2px solid #e1e1e7;background:#fff;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:16px}
+.abtn:hover{border-color:var(--ink)}
+.abtn.del{color:var(--red2)}.abtn.del:hover{border-color:var(--red);background:#fff1f0}
+.off{opacity:.5}
+.edit{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+.edit .pvw{position:sticky;top:20px}
+.pvw .lbl{font-weight:800;color:var(--mut);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.fhelp{color:var(--mut);font-size:15px}
+.drop{border:3px dashed #d9d9e0;border-radius:20px;padding:22px;text-align:center;cursor:pointer;display:block;background:#fafafb;font-weight:800}
+.drop:hover{border-color:var(--red);background:var(--soft)}
+.drop input{display:none}
+.ills{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ills button{width:64px;height:64px;border-radius:14px;border:2px solid #e1e1e7;background:#fff;cursor:pointer;padding:4px}
+.ills button[aria-pressed=true]{border-color:var(--red);background:var(--soft)}
+.ills svg{width:100%;height:100%}
+@media(max-width:1100px){.edit{grid-template-columns:minmax(0,1fr)}.edit .pvw{position:static}}
+.savebar{position:sticky;bottom:80px;display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.tgl{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#fff;border-radius:22px;padding:18px 20px;margin-bottom:12px}
+.tgl b{display:block}.tgl span{color:var(--mut);font-size:15px}
+.switch{position:relative;width:70px;height:40px;flex:none}
+.switch input{opacity:0;width:100%;height:100%;margin:0;cursor:pointer;position:absolute;z-index:1}
+.switch i{position:absolute;inset:0;border-radius:999px;background:#d6d6dd;transition:.2s}
+.switch i::after{content:"";position:absolute;left:5px;top:5px;width:30px;height:30px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.switch input:checked+i{background:var(--ok)}.switch input:checked+i::after{left:35px}
+.ctabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.mrow{background:#fff;border-radius:22px;padding:18px;margin-bottom:12px;display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:16px;align-items:start}
+.mrow svg{width:90px;height:90px}
+.mrow .acts{display:flex;flex-direction:column;gap:8px}
+@media(max-width:700px){.mrow{grid-template-columns:minmax(0,1fr)}}
+.login{min-height:100vh;display:grid;place-items:center;padding:20px;background:var(--red)}
+.login .card{width:min(460px,100%);text-align:center}
+.login .card img{width:96px;height:96px;border-radius:50%;margin-bottom:12px}
+.login .field{text-align:left}
+.toast{position:fixed;left:50%;top:20px;transform:translate(-50%,-140%);background:var(--ok);color:#fff;font-weight:800;padding:16px 24px;border-radius:18px;z-index:120;transition:transform .3s;display:flex;gap:10px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.toast.show{transform:translate(-50%,0)}
+.cfm .mbody{text-align:center}.cfm .mbody p{margin:10px 0 24px;color:var(--mut)}
+.cfm .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.mini{border:2px solid var(--line);border-radius:20px;overflow:hidden;background:#fff}
+.mini .in{width:200%;transform:scale(.5);transform-origin:0 0;pointer-events:none}
+.mini .clip{height:300px;overflow:hidden}
+.note{font-size:14px;color:var(--mut);margin-top:8px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="gdefs"></defs></svg>
+
+<div id="site">
+<header class="hdr">
+ <div class="wrap">
+  <a class="logo" href="#top" aria-label="УчиЗнай — на главную"><img class="L" alt="" src="logo.jpg"><span class="wm">УЧИ<b>ЗНАЙ</b></span></a>
+  <nav class="nav" aria-label="Меню">
+   <a href="#mk">Мастер-классы</a><a href="#dirs">Направления</a><a href="#code">Программирование</a><a href="#about">О нас</a><a href="#faq">Вопросы</a><a href="#contacts">Контакты</a>
+  </nav>
+  <a class="hphone" data-t="phone1" href="#contacts"></a>
+  <button class="btn sm" data-open>Записаться</button>
+  <button class="burger" aria-label="Открыть меню" aria-expanded="false" id="burger"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+ </div>
+ <nav class="mnav" id="mnav" aria-label="Мобильное меню"><a href="#mk">Мастер-классы</a><a href="#dirs">Направления</a><a href="#code">Программирование</a><a href="#about">О нас</a><a href="#faq">Вопросы</a><a href="#contacts">Контакты</a><button class="btn" data-open>Записаться на мастер-класс</button></nav>
+</header>
+
+<section class="hero" id="top">
+ <canvas id="snow" aria-hidden="true"></canvas>
+ <div class="garland" id="garland" aria-hidden="true"></div>
+ <div class="wrap" id="heroWrap"></div>
+</section>
+
+<section class="band red" id="mk">
+ <div class="wrap">
+  <div class="shead"><div><span class="tag" style="background:#fff">Записывайтесь заранее — мест мало</span><h2 style="margin-top:14px" data-t="mkTitle"></h2></div>
+   <div class="navbtns"><button class="rbtn" aria-label="Назад" data-scroll="-1"><svg class="ico" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><button class="rbtn" aria-label="Вперёд" data-scroll="1"><svg class="ico" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+  <div class="mks" id="mks"></div>
+ </div>
+</section>
+
+<section class="band" id="dirs">
+ <div class="wrap">
+  <div class="shead"><h2 data-t="dirsTitle"></h2><p data-t="dirsSub"></p></div>
+  <div class="dirs" id="dirList"></div>
+ </div>
+</section>
+
+<section class="band ink" id="code" style="border-radius:48px">
+ <div class="wrap">
+  <div class="shead"><div><span class="tag">Курс длится учебный год</span><h2 style="margin-top:14px">Программирование: 5 ступеней</h2></div><p>От первых игр на Scratch до 3D в Blender и приложений на Java. Выберите уровень — покажем модули.</p></div>
+  <div class="tabs" role="tablist" id="lvTabs"></div>
+  <div id="lvBody"></div>
+ </div>
+</section>
+
+<section class="band" id="about">
+ <div class="wrap">
+  <div class="shead"><h2>Как проходит обучение</h2><p>Живые занятия в небольших группах — в центре Калининграда.</p></div>
+  <div class="steps">
+   <div class="step"><b>1</b><h3>Оставляете заявку</h3><p>На сайте, в Telegram или по телефону — перезвоним и ответим на вопросы.</p></div>
+   <div class="step"><b>2</b><h3>Подбираем группу</h3><p>По возрасту, уровню и удобному расписанию.</p></div>
+   <div class="step"><b>3</b><h3>Учимся с удовольствием</h3><p>Игры, проекты и живое общение с преподавателем и ребятами.</p></div>
+   <div class="step"><b>4</b><h3>Показываем результат</h3><p>Открытый урок, защита проектов, сертификаты — и пицца!</p></div>
+  </div>
+  <div class="why" style="margin-top:22px">
+   <div class="quote"><svg width="46" height="36" viewBox="0 0 46 36" aria-hidden="true"><path d="M0 36V20C0 8 7 1 19 0v8c-6 1-9 5-9 12h9v16zm27 0V20C27 8 34 1 46 0v8c-6 1-9 5-9 12h9v16z" fill="#E52521"/></svg><p data-t="quote"></p><span style="opacity:.7">— из нашего Telegram-канала</span></div>
+   <div class="perks">
+    <div class="perk"><div class="ic"><svg class="ico" viewBox="0 0 24 24"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg></div><div><h3>Не заставляем — увлекаем</h3><p>Дети сами просят: «А можно ещё?»</p></div></div>
+    <div class="perk"><div class="ic"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/></svg></div><div><h3>Годовой абонемент</h3><p>Выгодные условия, удобное расписание, оплата материнским капиталом и рассрочка от центра.</p></div></div>
+    <div class="perk"><div class="ic"><svg class="ico" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></div><div><h3>Возврат 13% налога</h3><p>Поможем с документами для налогового вычета.</p></div></div>
+    <div class="perk"><div class="ic"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><h3>Летом тоже интересно</h3><p>Городской лагерь, интенсивы и выездные туры.</p></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap"><div class="promo" id="promo"></div></div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <div class="shead"><h2>Наши преподаватели</h2><p>Фото и рассказ о каждом педагоге добавляются в админке.</p></div>
+  <div class="team" id="team"></div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <div class="shead"><h2>Жизнь центра</h2><p>Фото с занятий и мастер-классов — загружаются в админке.</p></div>
+  <div class="gal" id="gal"></div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <div class="shead"><h2>Отзывы родителей</h2><p>Здесь будут настоящие отзывы — добавляются в админке.</p></div>
+  <div class="revs" id="revs"></div>
+ </div>
+</section>
+
+<section class="band" id="faq" style="padding-top:0">
+ <div class="wrap">
+  <div class="shead"><h2>Частые вопросы</h2></div>
+  <div class="faq" id="faqList"></div>
+ </div>
+</section>
+
+<section class="band red" id="contacts">
+ <div class="wrap contact">
+  <div>
+   <h2 data-t="formTitle"></h2>
+   <p style="margin:14px 0 26px;opacity:.9;font-size:19px">Перезвоним, ответим на вопросы и подберём удобное время.</p>
+   <div class="clist" id="clist"></div>
+  </div>
+  <form class="card" id="trialForm" novalidate>
+   <h3 style="font-size:24px;margin-bottom:18px">Запись на пробное занятие</h3>
+   <div class="field"><label for="tf1">Имя родителя</label><input id="tf1" required autocomplete="name" placeholder="Например, Анна"></div>
+   <div class="field"><label for="tf2">Телефон</label><input id="tf2" type="tel" required autocomplete="tel" placeholder="+7 ___ ___-__-__"></div>
+   <div class="two"><div class="field"><label for="tf3">Направление</label><select id="tf3"></select></div><div class="field"><label for="tf4">Возраст ребёнка</label><select id="tf4"></select></div></div>
+   <label class="check"><input type="checkbox" id="tf5"><span>Я согласен(на) на <a href="#contacts">обработку персональных данных</a></span></label>
+   <button class="btn" style="width:100%" id="tfBtn" disabled>Записаться</button>
+  </form>
+ </div>
+</section>
+<footer><div class="wrap">
+ <a class="logo" href="#top"><img class="L" alt="" src="logo.jpg"><span class="wm">УЧИ<b>ЗНАЙ</b></span></a>
+ <div data-t="addr"></div>
+ <div>© 2026 Все права защищены, ИП Сорокина Оксана Николаевна · <a href="#contacts">Политика конфиденциальности</a></div>
+</div></footer>
+</div>
+
+<div id="admin"></div>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="modal" id="modal"></div></div>
+<div class="ov cfm" id="cfm" role="alertdialog" aria-modal="true"><div class="modal" style="width:min(480px,100%)"><div class="mbody" id="cfmBody"></div></div></div>
+<div class="toast" id="toast" role="status"><svg class="ico" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><span></span></div>
+<nav class="sw" aria-label="Переключить макет"><a href="#site" id="swS">Сайт</a><a href="#admin" id="swA">Админ-панель</a></nav>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* ---------- 3D-ish illustration kit ---------- */
+const P={red:['#ff6a62','#E52521','#a8121a'],ink:['#55555c','#262628','#0b0b0d'],white:['#ffffff','#ececf1','#c9cad3'],yel:['#ffe27a','#ffc531','#d98f00'],blue:['#86c8ff','#2f8cff','#1755b8'],green:['#90e6a0','#2fbf5b','#177a36'],purple:['#cdaeff','#8a4dff','#5420c2'],orange:['#ffb877','#ff7a1a','#c95300'],teal:['#7ee6d9','#14b8a6','#0a7a6e'],brown:['#e7a76b','#b8692c','#7a3f12'],pink:['#ffc2d6','#ff7aa8','#d43d73']};
+$('#gdefs').innerHTML=Object.entries(P).map(([k,c])=>`<radialGradient id="s-${k}" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="${c[0]}"/><stop offset=".55" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></radialGradient><linearGradient id="l-${k}" x1="0" x2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset=".5" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></linearGradient>`).join('')+`<radialGradient id="glow"><stop offset="0" stop-color="#fff3b0"/><stop offset=".4" stop-color="#ffd54a" stop-opacity=".7"/><stop offset="1" stop-color="#ffc531" stop-opacity="0"/></radialGradient>`;
+const sh=(x,y,rx)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${rx*.22}" fill="#000" opacity=".13"/>`;
+const sph=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="url(#s-${c})"/><ellipse cx="${x-r*.35}" cy="${y-r*.45}" rx="${r*.28}" ry="${r*.16}" fill="#fff" opacity=".55"/>`;
+function iso(x,y,w,h,c,lab,lc){const p=P[c];let s=`<path d="M${x} ${y}L${x+w} ${y+w/2}L${x} ${y+w}L${x-w} ${y+w/2}Z" fill="${p[0]}"/><path d="M${x-w} ${y+w/2}L${x} ${y+w}L${x} ${y+w+h}L${x-w} ${y+w/2+h}Z" fill="${p[1]}"/><path d="M${x} ${y+w}L${x+w} ${y+w/2}L${x+w} ${y+w/2+h}L${x} ${y+w+h}Z" fill="${p[2]}"/>`;
+ if(lab)s+=`<text transform="matrix(1,.5,0,1,${x-w},${y+w/2})" x="${w/2}" y="${h/2+h*.17}" text-anchor="middle" font-family="Unbounded" font-weight="800" font-size="${Math.min(h*.5,w*.9/Math.max(1,lab.length*.62))}" fill="${lc||'#fff'}">${lab}</text>`;return s}
+function rubik(x,y,w){const cols=[['#fff','#E52521','#fff','#ffc531','#fff','#E52521','#2f8cff','#fff','#fff'],['#E52521','#E52521','#2fbf5b','#E52521','#ffc531','#E52521','#E52521','#2f8cff','#E52521'],['#2f8cff','#2fbf5b','#2f8cff','#2f8cff','#2f8cff','#ff7a1a','#2fbf5b','#2f8cff','#2f8cff']];
+ const face=(ox,oy,ax,ay,bx,by,cs,dim)=>{let s='';for(let i=0;i<3;i++)for(let j=0;j<3;j++){const g=.08,u0=i+g,u1=i+1-g,v0=j+g,v1=j+1-g,pt=(u,v)=>`${(ox+ax*u+bx*v).toFixed(1)} ${(oy+ay*u+by*v).toFixed(1)}`;s+=`<path d="M${pt(u0,v0)}L${pt(u1,v0)}L${pt(u1,v1)}L${pt(u0,v1)}Z" fill="${cs[i*3+j]}" ${dim?`style="filter:brightness(${dim})"`:''} stroke="#141414" stroke-width="0" />`}return s};
+ return `<path d="M${x} ${y-3}L${x+w+3} ${y+w/2}L${x+w+3} ${y+w/2+w}L${x} ${y+2*w+3}L${x-w-3} ${y+w/2+w}L${x-w-3} ${y+w/2}Z" fill="#141414"/>`+face(x,y,w/3,w/6,-w/3,w/6,cols[0])+face(x-w,y+w/2,w/3,w/6,0,w/3,cols[1],.92)+face(x,y+w,w/3,-w/6,0,w/3,cols[2],.78)}
+const cyl=(x,y,rx,h,c)=>`<rect x="${x-rx}" y="${y}" width="${rx*2}" height="${h}" fill="url(#l-${c})"/><ellipse cx="${x}" cy="${y+h}" rx="${rx}" ry="${rx*.35}" fill="${P[c][2]}"/><rect x="${x-rx}" y="${y}" width="${rx*2}" height="${h}" fill="url(#l-${c})"/><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${rx*.35}" fill="${P[c][0]}"/>`;
+const ILL={
+ math:()=>sh(60,104,46)+iso(48,30,30,34,'red','π')+sph(96,76,18,'yel')+iso(98,16,16,18,'ink','+'),
+ english:()=>sh(62,104,52)+iso(38,48,22,26,'blue','A')+iso(84,48,22,26,'yel','B','#141414')+iso(61,8,22,26,'red','C'),
+ code:()=>sh(60,104,50)+`<g transform="rotate(-6 60 60)"><rect x="14" y="20" width="92" height="66" rx="12" fill="url(#l-ink)"/><rect x="21" y="27" width="78" height="50" rx="7" fill="#1d1d22"/><text x="60" y="61" text-anchor="middle" font-family="Unbounded" font-weight="800" font-size="22" fill="#ff6a62">&lt;/&gt;</text></g>`+sph(100,86,12,'red'),
+ oge:()=>sh(60,104,46)+iso(60,26,34,40,'ink','ОГЭ')+sph(20,84,10,'yel'),
+ ege:()=>sh(60,104,46)+iso(60,26,34,40,'red','ЕГЭ')+`<path d="M60 8l30 12-30 12-30-12z" fill="#141414"/><path d="M84 22v14" stroke="#141414" stroke-width="3"/>`+sph(84,40,4,'yel'),
+ cube:()=>sh(60,106,46)+rubik(60,20,38),
+ design:()=>sh(60,104,48)+sph(44,62,30,'purple')+`<g transform="rotate(35 86 50)"><rect x="80" y="8" width="12" height="62" rx="5" fill="url(#l-yel)"/><path d="M80 70h12l-6 22z" fill="url(#l-ink)"/></g>`+sph(92,90,9,'red'),
+ sketch:()=>sh(60,106,44)+`<g transform="rotate(-38 60 60)"><rect x="50" y="2" width="20" height="82" rx="4" fill="url(#l-red)"/><rect x="50" y="2" width="20" height="12" fill="url(#l-pink)"/><path d="M50 84h20l-10 26z" fill="#f2d3a8"/><path d="M56 100h8l-4 10z" fill="#141414"/></g>`+`<path d="M18 96q20-14 34 0t34-2" stroke="#141414" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+ mk:()=>sh(60,106,46)+iso(60,40,34,34,'red')+`<path d="M60 40v34M43 49l34 17" stroke="#fff" stroke-width="7" opacity=".95"/><path d="M60 108V74" stroke="#fff" stroke-width="7" opacity=".85"/><path d="M60 40c-16-20-30-4-12 2M60 40c16-20 30-4 12 2" stroke="#ffc531" stroke-width="6" fill="none" stroke-linecap="round"/>`,
+ arduino:()=>sh(60,104,52)+iso(60,34,48,8,'teal')+iso(50,44,12,8,'ink')+iso(76,52,10,6,'white')+`<g fill="#ffc531">${[0,1,2,3,4].map(i=>`<rect x="${30+i*7}" y="${52+i*3.5}" width="4" height="7" rx="1"/>`).join('')}</g>`+sph(36,40,7,'red'),
+ elec:()=>sh(60,106,30)+`<circle cx="60" cy="48" r="44" fill="url(#glow)"/>`+sph(60,46,28,'yel')+cyl(60,72,14,18,'white')+`<path d="M52 50l6 8 4-12 6 10" stroke="#a25a00" stroke-width="3" fill="none"/>`,
+ coin:()=>sh(60,106,44)+cyl(46,58,26,30,'yel')+cyl(46,46,26,8,'yel')+cyl(82,74,20,18,'yel')+`<text x="46" y="52" text-anchor="middle" font-family="Unbounded" font-weight="800" font-size="16" fill="#a25a00">₽</text>`,
+ snowman:()=>sh(60,108,34)+sph(60,82,26,'white')+sph(60,44,19,'white')+`<circle cx="54" cy="40" r="2.5" fill="#141414"/><circle cx="66" cy="40" r="2.5" fill="#141414"/><path d="M60 46l12 3-12 2z" fill="#ff7a1a"/><path d="M42 58q18 8 36 0v8q-18 8-36 0z" fill="#E52521"/><path d="M88 22v18" stroke="#141414" stroke-width="3"/><circle cx="84" cy="40" r="5" fill="#141414"/><path d="M88 22l10 4" stroke="#141414" stroke-width="3"/>`,
+ ornament:()=>sh(60,108,30)+`<path d="M60 4v14" stroke="#aaa" stroke-width="2"/>`+cyl(60,16,9,8,'yel')+sph(60,62,38,'red')+`<path d="M24 58q36 14 72 0" stroke="#fff" stroke-width="4" fill="none" opacity=".8"/><path d="M28 74q32 12 64 0" stroke="#ffc531" stroke-width="3" fill="none"/>`,
+ candle:()=>sh(60,108,34)+cyl(60,40,22,60,'white')+`<circle cx="60" cy="24" r="22" fill="url(#glow)"/><path d="M60 12q10 14 0 24q-10-10 0-24z" fill="#ffb21a"/><path d="M60 22q4 7 0 12q-4-5 0-12z" fill="#fff3b0"/>`+`<path d="M38 70h44" stroke="#E52521" stroke-width="6"/>`,
+ gnome:()=>sh(60,108,34)+`<path d="M60 4L88 66H32z" fill="url(#l-red)"/>`+sph(60,84,24,'white')+sph(60,64,8,'pink')+sph(84,68,7,'white')+sph(36,68,7,'white'),
+ gnomeLight:()=>sh(60,108,34)+`<circle cx="60" cy="60" r="56" fill="url(#glow)"/><path d="M60 4L88 66H32z" fill="url(#l-ink)"/>`+sph(60,84,24,'white')+sph(60,64,8,'yel')+sph(60,6,6,'yel'),
+ cookie:()=>sh(60,108,40)+`<path d="M60 10a14 14 0 0 1 9 25h17a8 8 0 0 1 0 16H74l8 34a8 8 0 0 1-15 4L60 72l-7 17a8 8 0 0 1-15-4l8-34H34a8 8 0 0 1 0-16h17a14 14 0 0 1 9-25z" fill="url(#l-brown)"/><path d="M38 43h8M74 43h8M44 82l4-14M76 82l-4-14" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="55" cy="22" r="2" fill="#fff"/><circle cx="65" cy="22" r="2" fill="#fff"/><circle cx="60" cy="50" r="3" fill="#E52521"/><circle cx="60" cy="60" r="3" fill="#2fbf5b"/>`,
+ sheep:()=>sh(60,108,40)+[[40,60],[60,52],[80,60],[48,76],[72,76],[60,70]].map(([x,y])=>sph(x,y,18,'white')).join('')+`<ellipse cx="94" cy="56" rx="13" ry="16" fill="url(#s-ink)"/><circle cx="98" cy="52" r="2.5" fill="#fff"/><path d="M46 92v12M74 92v12" stroke="#262628" stroke-width="6" stroke-linecap="round"/>`,
+ scratch:()=>sh(60,106,48)+iso(46,52,28,14,'orange')+iso(70,36,26,14,'yel')+iso(52,16,22,14,'purple'),
+ thunk:()=>sh(60,106,34)+`<g transform="rotate(-10 60 60)"><rect x="34" y="8" width="52" height="94" rx="12" fill="url(#l-ink)"/><rect x="39" y="18" width="42" height="72" rx="6" fill="#fff"/><circle cx="50" cy="34" r="7" fill="#E52521"/><circle cx="70" cy="34" r="7" fill="#ffc531"/><circle cx="50" cy="54" r="7" fill="#2f8cff"/><circle cx="70" cy="54" r="7" fill="#2fbf5b"/><rect x="45" y="70" width="30" height="10" rx="5" fill="#141414"/></g>`,
+ stencyl:()=>sh(60,108,50)+iso(30,62,20,16,'green')+iso(70,40,20,16,'green')+iso(100,70,14,12,'yel')+`<rect x="62" y="22" width="16" height="18" rx="5" fill="#E52521"/><circle cx="73" cy="28" r="2.5" fill="#fff"/>`,
+ js:()=>sh(60,106,44)+iso(60,22,36,42,'yel','JS','#141414'),
+ unity:()=>sh(60,106,44)+iso(60,20,36,40,'white','C#','#141414')+sph(102,30,9,'red'),
+ blender:()=>sh(60,104,48)+`<ellipse cx="60" cy="70" rx="48" ry="26" fill="url(#l-brown)"/><ellipse cx="60" cy="60" rx="48" ry="26" fill="url(#s-brown)"/><path d="M14 58c4-24 88-24 92 0c-2 10-8 12-12 8c-4 8-10 4-14 9c-6-4-12 6-20 2c-8 4-14-6-20-2c-4-5-10-1-14-9c-4 4-10 2-12-8z" fill="url(#s-pink)"/><ellipse cx="60" cy="52" rx="14" ry="6" fill="#7a3f12"/>`+[[30,50,'#ffc531',20],[44,40,'#fff',-30],[78,42,'#2f8cff',40],[88,54,'#2fbf5b',-10],[36,62,'#fff',60],[70,64,'#ffc531',-50]].map(([x,y,c,r])=>`<rect x="${x}" y="${y}" width="9" height="3" rx="1.5" fill="${c}" transform="rotate(${r} ${x} ${y})"/>`).join(''),
+ unreal:()=>sh(60,104,50)+`<path d="M30 40h60c14 0 22 14 22 30s-6 24-14 24c-8 0-12-10-18-10H40c-6 0-10 10-18 10S8 86 8 70s8-30 22-30z" fill="url(#s-ink)"/><path d="M28 56v16M20 64h16" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="84" cy="58" r="5" fill="#E52521"/><circle cx="94" cy="68" r="5" fill="#ffc531"/><circle cx="74" cy="68" r="5" fill="#2f8cff"/><circle cx="84" cy="78" r="5" fill="#2fbf5b"/>`,
+ web:()=>sh(60,106,48)+`<g transform="skewY(-6)"><rect x="12" y="26" width="96" height="70" rx="12" fill="url(#l-white)"/><rect x="12" y="26" width="96" height="16" rx="8" fill="#E52521"/><circle cx="22" cy="34" r="3" fill="#fff"/><circle cx="31" cy="34" r="3" fill="#fff"/><rect x="22" y="52" width="40" height="8" rx="4" fill="#141414"/><rect x="22" y="66" width="70" height="6" rx="3" fill="#c9cad3"/><rect x="22" y="78" width="54" height="6" rx="3" fill="#c9cad3"/></g>`,
+ android:()=>sh(60,106,34)+`<g transform="rotate(8 60 60)"><rect x="34" y="6" width="52" height="96" rx="12" fill="url(#l-green)"/><rect x="39" y="16" width="42" height="74" rx="6" fill="#fff"/><rect x="46" y="28" width="28" height="22" rx="11" fill="#2fbf5b"/><circle cx="54" cy="38" r="2.5" fill="#fff"/><circle cx="66" cy="38" r="2.5" fill="#fff"/><rect x="46" y="56" width="28" height="18" rx="4" fill="#2fbf5b"/></g>`,
+ python:()=>sh(60,108,46)+`<path d="M24 88c0-16 20-16 36-16s36 0 36-18-18-22-36-22" stroke="url(#l-blue)" stroke-width="20" fill="none" stroke-linecap="round"/><path d="M24 88c0 10 10 12 24 12" stroke="url(#l-yel)" stroke-width="20" fill="none" stroke-linecap="round"/>`+sph(60,32,16,'blue')+`<circle cx="56" cy="28" r="3" fill="#fff"/><circle cx="56" cy="28" r="1.4" fill="#141414"/><path d="M74 36l8 2" stroke="#E52521" stroke-width="2"/>`,
+ php:()=>sh(60,108,40)+cyl(60,70,34,22,'purple')+cyl(60,44,34,22,'purple')+cyl(60,18,34,22,'purple')+`<text x="60" y="88" text-anchor="middle" font-family="Unbounded" font-weight="800" font-size="13" fill="#fff">SQL</text>`,
+ soon:()=>sh(60,106,44)+iso(60,24,34,38,'white','?','#E52521')
+};
+const ill=(k,cls='')=>`<svg viewBox="0 0 120 120" class="${cls}" aria-hidden="true">${(ILL[k]||ILL.soon)()}</svg>`;
+const BG={math:'#FFF0EE',english:'#EAF4FF',code:'#F1F1F4',oge:'#F1F1F4',ege:'#FFF0EE',cube:'#FFF7E0',design:'#F4EEFF',sketch:'#FFF0EE',mk:'#FFF0EE',arduino:'#E8FAF7',elec:'#FFF7E0',coin:'#FFF7E0',snowman:'#EAF4FF',ornament:'#FFF0EE',candle:'#FFF7E0',gnome:'#FFF0EE',gnomeLight:'#F1F1F4',cookie:'#FFF4EA',sheep:'#EEF8F0'};
+/* ---------- state (в проде — база + API) ---------- */
+const S={
+ logo:'logo.jpg',
+ t:{heroTitle:'Современные уроки для детей <em>от 6 лет</em>',heroLead:'Мы не заставляем учиться. Дети сами просят: «А можно ещё?»',heroSub:'Как Учи.ру, только преподавателя и одногруппников можно увидеть, услышать… и даже обнять. Математика, английский, программирование, электроника и творчество — в одном центре.',mkTitle:'Ближайшие мастер-классы',dirsTitle:'Чему мы учим',dirsSub:'Выберите направление — поможем подобрать группу по возрасту и уровню.',quote:'Да, это Учи.ру, но у нас преподавателя и одногруппников можно увидеть, услышать… и даже потрогать (но лучше просто обнять).',formTitle:'Запишитесь на пробное занятие',
+  phone1:'+7 906 218-06-70',phone2:'+7 906 218-01-13',tg:'Uchirukld',channel:'Uchi39_ru',max:'',insta:'uchi.39',addr:'Калининград, ул. Краснооктябрьская, 17, БЦ «Парус», 6 этаж'},
+ snow:{on:true,from:'12-01',to:'02-28'},popup:true,tgChat:'',
+ seo:{title:'Детский центр УчиЗнай — Калининград | курсы для детей от 6 лет',desc:'Программирование, математика, английский, подготовка к ОГЭ и ЕГЭ, электроника, скетчинг и мастер-классы для детей в Калининграде.'},
+ mk:[
+  {id:1,title:'Финансовая игра «Накопи на мечту»',date:'2026-12-06',time:'14:00',price:750,ill:'coin',on:true,desc:'В игровой форме учимся распоряжаться деньгами, планировать покупки и копить на мечту.'},
+  {id:2,title:'Электроника «Музыкальный снеговик»',date:'2026-12-06',time:'16:00',price:1450,ill:'snowman',on:true,desc:'Соберём снеговика, который играет мелодии, — настоящая электроника и пайка.'},
+  {id:3,title:'Декупаж «Ёлочные игрушки»',date:'2026-12-13',time:'14:00',price:850,ill:'ornament',on:true,desc:'Освоим технику декупажа и создадим уникальные украшения для ёлки.'},
+  {id:4,title:'Свечи и подсвечник',date:'2026-12-13',time:'16:00',price:850,ill:'candle',on:true,desc:'Свечи и праздничный подсвечник своими руками — для уютного Нового года.'},
+  {id:5,title:'Сухое валяние «Гном из носков»',date:'2026-12-20',time:'14:00',price:950,ill:'gnome',on:true,desc:'Технику сухого валяния освоим на очаровательном новогоднем гноме.'},
+  {id:6,title:'Электроника «Светящийся гномик»',date:'2026-12-20',time:'16:00',price:1450,ill:'gnomeLight',on:true,desc:'Соберём электронную схему — и гномик засияет волшебным светом.'},
+  {id:7,title:'Раскрашивание пряников',date:'2026-12-27',time:'14:00',price:950,ill:'cookie',on:true,desc:'Украсим ароматные пряники цветной глазурью — съедобные шедевры!'},
+  {id:8,title:'Сухое валяние «Овечка»',date:'2026-12-27',time:'16:00',price:950,ill:'sheep',on:true,desc:'Пушистая овечка из шерсти — уютный сувенир или подарок близким.'}],
+ dirs:[
+  {id:'code',name:'Программирование',desc:'5 ступеней от Scratch до Unity, Blender и Python. Курс длится учебный год.',ill:'code',on:true,big:true},
+  {id:'math',name:'Математика',desc:'Счёт в уме, логика и задачи — через игру.',ill:'math',on:true},
+  {id:'eng',name:'Английский язык',desc:'Говорим, играем и запоминаем слова без зубрёжки.',ill:'english',on:true},
+  {id:'oge',name:'Подготовка к ОГЭ',desc:'Разбираем задания и уверенно идём на экзамен.',ill:'oge',on:true},
+  {id:'ege',name:'Подготовка к ЕГЭ',desc:'Системная подготовка к высоким баллам.',ill:'ege',on:true},
+  {id:'cube',name:'Кубик Рубика',desc:'Speed Cubing: кубик 3×3, пирамидка и зеркальный кубик.',ill:'cube',on:true},
+  {id:'des',name:'Графический дизайн',desc:'Композиция, цвет, шрифты и первые макеты.',ill:'design',on:true},
+  {id:'sk',name:'Скетчинг',desc:'Рисуем быстро и красиво: маркеры, линеры, скетчбук.',ill:'sketch',on:true},
+  {id:'ard',name:'Электроника на Arduino',desc:'Собираем и программируем свои устройства.',ill:'arduino',on:true},
+  {id:'el',name:'Электроника и пайка',desc:'Паяем настоящие схемы — светящиеся и музыкальные.',ill:'elec',on:true},
+  {id:'mkd',name:'Мастер-классы',desc:'Творческие и инженерные мастер-классы по выходным.',ill:'mk',on:true}],
+ lv:[
+  {id:'junior',name:'Junior',age:'',price:'',about:'Программа уровня уточняется — модули добавляются в админке.',mods:[{n:'Модуль 1',ill:'soon',les:'',items:['Заполните в админке']},{n:'Модуль 2',ill:'soon',les:'',items:['Заполните в админке']}]},
+  {id:'middle',name:'Middle',age:'',price:'',about:'Программа уровня уточняется — модули добавляются в админке.',mods:[{n:'Модуль 1',ill:'soon',les:'',items:['Заполните в админке']},{n:'Модуль 2',ill:'soon',les:'',items:['Заполните в админке']}]},
+  {id:'high',name:'High',age:'',price:'',about:'Игры и приложения: от Scratch до первых браузерных игр на JavaScript.',mods:[
+   {n:'Scratch III',ill:'scratch',les:'',items:['Переменные, циклы, списки и функции','Свои версии Flappy Bird и Atari Breakout','Игры «Голодный динозавр» и «Летнее кафе»']},
+   {n:'Thunkable',ill:'thunk',les:'',items:['Интерфейсы мобильных приложений','«Ударная установка» и «Переводчик»','Тестируем на своём телефоне']},
+   {n:'Stencyl II',ill:'stencyl',les:'',items:['Игровые локации и сценарий','Многоуровневые игры «Джунгли», «Лабиринт», «Подземелье»']},
+   {n:'JavaScript',ill:'js',les:'',items:['Первый текстовый язык программирования','Котик-акинатор, «Шар судьбы», «Викторина»']}]},
+  {id:'expert',name:'Expert',age:'',price:'',about:'3D-графика и настоящие игровые движки, на которых делают большие игры.',mods:[
+   {n:'Unity',ill:'unity',les:'9 уроков',items:['Игровой движок Unity и язык C#','GUI, координаты, 3D-пространство','Функции, переменные, условия, библиотеки']},
+   {n:'Blender',ill:'blender',les:'',items:['3D-объект: вершины, рёбра, полигоны','Материалы, модификаторы, физика тканей','Текстуры, развёртка, свет и рендер']},
+   {n:'Unreal Engine',ill:'unreal',les:'11 уроков',items:['Unreal Engine 4','Визуальное программирование Blueprints','GUI и 3D-пространство']}]},
+  {id:'super',name:'Super',age:'',price:'',about:'Сайты, мобильные приложения и игры на Python. Дальше — курс PHP-SQL.',mods:[
+   {n:'HTML, CSS, JavaScript',ill:'web',les:'',items:['Вёрстка и позиционирование','Медиафайлы и формы','Основы JavaScript и jQuery']},
+   {n:'Android на Java',ill:'android',les:'',items:['Основы Java: типы, условия, массивы','Структура Android-проекта и XML','Создание интерфейсов приложений']},
+   {n:'2D-игры на Python',ill:'python',les:'',items:['Функции, списки, циклы','Основы ООП: объекты и классы','Модули и свои игры']},
+   {n:'Следующий шаг: PHP-SQL',ill:'php',les:'16 занятий',items:['Серверная разработка и базы данных']}]}],
+ faq:[
+  ['С какого возраста можно заниматься?','Мы ждём детей от 6 лет. Группу подбираем по возрасту и уровню ребёнка.'],
+  ['Как записаться на мастер-класс?','Нажмите «Записаться», выберите мастер-класс и оставьте телефон — мы перезвоним и подтвердим запись. Мест мало, лучше бронировать заранее.'],
+  ['Можно ли оплатить материнским капиталом?','Да, годовой абонемент можно оплатить материнским капиталом или в рассрочку от центра.'],
+  ['Можно ли вернуть 13% налога?','Да, за обучение можно получить налоговый вычет 13%. Подготовим документы.'],
+  ['Сколько длится курс программирования?','Каждый уровень — учебный год. В конце — открытый урок, защита проектов и сертификаты.'],
+  ['Где вы находитесь?','Калининград, ул. Краснооктябрьская, 17, БЦ «Парус», 6 этаж.']],
+ apps:[
+  {id:1,d:'05.12 · 10:42',name:'Анна',phone:'+7 9•• •••-••-12',what:'МК «Музыкальный снеговик», 6 дек',age:'8 лет',st:'new'},
+  {id:2,d:'04.12 · 19:15',name:'Дмитрий',phone:'+7 9•• •••-••-48',what:'Пробное: Программирование',age:'11 лет',st:'work'},
+  {id:3,d:'04.12 · 12:03',name:'Ольга',phone:'+7 9•• •••-••-77',what:'МК «Раскрашивание пряников», 27 дек',age:'6 лет',st:'ok'}]
+};
+let nextId=100;
+const M=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'],MS=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
+const dParts=s=>{const [y,m,d]=s.split('-').map(Number);return{y,m,d}};
+const dLong=s=>{const p=dParts(s);return p.d+' '+M[p.m-1]};
+const rub=n=>n?Number(n).toLocaleString('ru-RU')+' ₽':'';
+const tgUrl=h=>'https://t.me/'+encodeURIComponent(h);
+const ico={pin:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',tg:'<path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/><path d="M9 13l12-9"/>',insta:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',ok:'<path d="M4 12l5 5L20 6"/>'};
+const I=(k,c='ico')=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${ico[k]}</svg>`;
+/* ---------- site render ---------- */
+function snowActive(){if(!S.snow.on)return false;const n=new Date(),md=String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');const f=S.snow.from,t=S.snow.to;return f<=t?(md>=f&&md<=t):(md>=f||md<=t)}
+function heroHTML(){const w=snowActive();return `<div><span class="tag">${I('pin')} Калининград · центр для детей</span>
+ <h1 style="margin-top:18px">${S.t.heroTitle}</h1><p class="lead">${esc(S.t.heroLead)}</p><p class="sub">${esc(S.t.heroSub)}</p>
+ <div class="ctas"><button class="btn" data-open>Записаться на мастер-класс</button><a class="btn ghost" href="#dirs">Выбрать направление</a></div>
+ <div class="chips">${S.dirs.filter(d=>d.on).slice(0,6).map(d=>`<span>${esc(d.name)}</span>`).join('')}</div></div>
+ <div class="stage"><svg viewBox="0 0 520 520" role="img" aria-label="Робот-маскот УчиЗнай среди 3D-кубиков">
+ <path d="M262 30c110-10 230 60 232 190s-70 250-210 266S22 420 30 270 150 40 262 30z" fill="#E52521"/>
+ <path d="M90 300c40-30 80 10 120-10s50-70 110-60 90 60 130 40" stroke="#fff" stroke-width="10" fill="none" opacity=".25" stroke-linecap="round"/>
+ <g class="float d2"><g transform="translate(40 60) scale(1)">${rubik(60,20,38)}</g></g>
+ <g class="float d3"><g transform="translate(380 70)">${iso(48,30,30,34,'white','π','#E52521')}</g></g>
+ <g class="float"><g transform="translate(395 300)">${iso(38,48,22,26,'yel','A','#141414')+iso(84,48,22,26,'ink','B')}</g></g>
+ <g class="float d2"><g transform="translate(30 330)">${ILL.elec()}</g></g>
+ ${sh(262,470,120)}
+ <g transform="translate(262 0)">
+  <rect x="-62" y="330" width="34" height="120" rx="17" fill="url(#l-ink)"/><rect x="28" y="330" width="34" height="120" rx="17" fill="url(#l-ink)"/>
+  <ellipse cx="-45" cy="452" rx="32" ry="16" fill="url(#s-red)"/><ellipse cx="45" cy="452" rx="32" ry="16" fill="url(#s-red)"/>
+  <rect x="-95" y="228" width="190" height="140" rx="60" fill="url(#s-white)"/>
+  <circle cx="0" cy="296" r="30" fill="url(#s-red)"/><text x="0" y="306" text-anchor="middle" font-family="Unbounded" font-weight="800" font-size="26" fill="#fff">У</text>
+  <g class="float"><rect x="-160" y="236" width="60" height="30" rx="15" fill="url(#l-white)" transform="rotate(-30 -100 250)"/><circle cx="-160" cy="200" r="24" fill="url(#s-white)"/></g>
+  <rect x="100" y="250" width="60" height="30" rx="15" fill="url(#l-white)" transform="rotate(30 100 265)"/><circle cx="160" cy="300" r="24" fill="url(#s-white)"/>
+  <rect x="-120" y="90" width="240" height="160" rx="70" fill="url(#s-white)"/>
+  <rect x="-92" y="116" width="184" height="110" rx="52" fill="#141414"/>
+  <g><ellipse cx="-40" cy="162" rx="16" ry="20" fill="#fff"/><ellipse cx="40" cy="162" rx="16" ry="20" fill="#fff"/><circle cx="-36" cy="166" r="7" fill="#141414"/><circle cx="44" cy="166" r="7" fill="#141414"/></g>
+  <path d="M-26 196q26 20 52 0" stroke="#E52521" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <ellipse cx="-66" cy="196" rx="12" ry="7" fill="#ff7aa8" opacity=".6"/><ellipse cx="66" cy="196" rx="12" ry="7" fill="#ff7aa8" opacity=".6"/>
+  ${w?`<path d="M-104 108C-90 30 40-10 120 40c20 14 30 40 26 70" fill="url(#l-red)"/><circle cx="146" cy="116" r="22" fill="url(#s-white)"/><rect x="-118" y="88" width="236" height="36" rx="18" fill="url(#l-white)"/>`:`<path d="M0 90V50" stroke="#262628" stroke-width="8"/><circle cx="0" cy="42" r="16" fill="url(#s-red)"/>`}
+ </g></svg></div>`}
+function mkCard(m){const p=dParts(m.date);return `<article class="mk"><div class="pv" style="background:${BG[m.ill]||'#FFF0EE'}">${m.img?`<img src="${esc(m.img)}" alt="" style="width:100%;height:100%;object-fit:cover">`:ill(m.ill)}<div class="date"><b>${p.d}</b>${MS[p.m-1]}</div></div><div class="bd"><h3>${esc(m.title)}</h3><p>${esc(m.desc)}</p><div class="row"><span class="price">${rub(m.price)}</span><span style="font-weight:800;color:var(--mut)">${esc(m.time)}</span></div><button class="btn" data-open="${m.id}" style="width:100%;margin-top:6px">Записаться</button></div></article>`}
+function renderSite(){
+ $$('img.L').forEach(i=>i.src=S.logo);
+ $$('[data-t]').forEach(e=>{const k=e.dataset.t;e.textContent=S.t[k]||''});
+ $$('.hphone').forEach(e=>e.href='tel:'+S.t.phone1.replace(/[^+\d]/g,''));
+ $('#heroWrap').innerHTML=heroHTML();
+ const live=S.mk.filter(m=>m.on).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+ $('#mks').innerHTML=live.length?live.map(mkCard).join(''):'<p style="font-size:19px">Скоро здесь появятся новые мастер-классы — следите за нашим Telegram-каналом.</p>';
+ $('#dirList').innerHTML=S.dirs.filter(d=>d.on).map(d=>`<button class="dir${d.big?' big':''}" data-dir="${d.id}">${ill(d.ill)}<h3>${esc(d.name)}</h3><p>${esc(d.desc)}</p></button>`).join('');
+ renderLevels();
+ $('#promo').innerHTML=`<div style="display:grid;place-items:center"><svg viewBox="0 0 120 120" style="max-width:300px" aria-hidden="true">${ILL.cube()}</svg></div><div><span class="tag" style="background:#fff">Новый курс</span><h2 style="margin:14px 0 10px">Speed Cubing</h2><p style="font-size:18px">Скоростная сборка кубика Рубика: 8 занятий за 2 месяца. Кубик 3×3, пирамидка и зеркальный кубик, а в финале — турнир «Кубок Учи.Знай».</p>
+ <div class="prices"><div><small>Полная стоимость</small><b><s>13 333 ₽</s></b></div><div><small>Для новых учеников</small><b>8 000 ₽</b></div><div><small>Для тех, кто уже у нас</small><b>7 500 ₽</b></div></div>
+ <p style="margin-bottom:18px;font-weight:700">Всем, кто купит курс, — 3 кубика в подарок в конце обучения!</p><button class="btn white" data-open>Записаться на курс</button></div>`;
+ $('#team').innerHTML=[1,2,3,4].map(i=>`<div class="tm"><div class="ph">Фото педагога</div><b>Имя преподавателя</b><span style="color:var(--mut);font-size:15px">Направление · опыт</span></div>`).join('');
+ const gi=['elec','cookie','snowman','code','cube','sheep','arduino','sketch'];
+ $('#gal').innerHTML=gi.map(k=>`<div style="background:${BG[k]||'#F1F1F4'}" title="Здесь будет фото">${ill(k)}</div>`).join('');
+ $('#revs').innerHTML=[1,2,3].map(()=>`<div class="rv"><svg width="30" height="24" viewBox="0 0 46 36" aria-hidden="true"><path d="M0 36V20C0 8 7 1 19 0v8c-6 1-9 5-9 12h9v16zm27 0V20C27 8 34 1 46 0v8c-6 1-9 5-9 12h9v16z" fill="#e1e1e7"/></svg><b>Место для отзыва</b><span>Текст отзыва, имя родителя и фото добавляются в админке → «Тексты на сайте».</span></div>`).join('');
+ $('#faqList').innerHTML=S.faq.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+ $('#clist').innerHTML=`<a class="ci" href="tel:${S.t.phone1.replace(/[^+\d]/g,'')}"><span class="ic">${I('phone')}</span><span>${esc(S.t.phone1)}<small>Позвонить</small></span></a>
+  <a class="ci" href="tel:${S.t.phone2.replace(/[^+\d]/g,'')}"><span class="ic">${I('phone')}</span><span>${esc(S.t.phone2)}<small>Второй номер</small></span></a>
+  <a class="ci" href="${tgUrl(S.t.tg)}" target="_blank" rel="noopener"><span class="ic">${I('tg')}</span><span>@${esc(S.t.tg)}<small>Написать в Telegram</small></span></a>
+  <a class="ci" href="${tgUrl(S.t.channel)}" target="_blank" rel="noopener"><span class="ic">${I('chat')}</span><span>t.me/${esc(S.t.channel)}<small>Наш канал: расписание и новости</small></span></a>
+  <a class="ci" href="${S.t.max?esc(S.t.max):'#contacts'}"><span class="ic">${I('chat')}</span><span>Max<small>${S.t.max?'Написать в Max':'Ссылка добавляется в админке'}</small></span></a>
+  <a class="ci" href="https://instagram.com/${esc(S.t.insta)}" target="_blank" rel="noopener"><span class="ic">${I('insta')}</span><span>@${esc(S.t.insta)}<small>Instagram</small></span></a>
+  <div class="ci"><span class="ic">${I('pin')}</span><span style="font-size:16px">${esc(S.t.addr)}</span></div>`;
+ const opts=S.dirs.filter(d=>d.on).map(d=>`<option>${esc(d.name)}</option>`).join('');$('#tf3').innerHTML=opts;
+ $('#tf4').innerHTML=Array.from({length:12},(_,i)=>`<option>${i+6} лет</option>`).join('');
+ garland();startSnow();
+}
+let curLv='expert';
+function renderLevels(){
+ $('#lvTabs').innerHTML=S.lv.map(l=>`<button class="tab" role="tab" aria-selected="${l.id===curLv}" data-lv="${l.id}">${esc(l.name)}${l.age?`<small>${esc(l.age)}</small>`:''}</button>`).join('');
+ const l=S.lv.find(x=>x.id===curLv);
+ $('#lvBody').innerHTML=`<div class="lvl"><div class="info"><span class="tag" style="background:#fff;align-self:flex-start">Уровень</span><h3>${esc(l.name)}</h3><p>${esc(l.about)}</p>
+ <ul><li>Курс длится учебный год</li><li>Возраст: ${l.age?esc(l.age):'<span class="todo" style="background:#fff">уточнить</span>'}</li><li>Стоимость: ${l.price?esc(l.price):'<span class="todo" style="background:#fff">уточнить</span>'}</li><li>Финал — защита проекта и сертификат</li></ul>
+ <button class="btn white" data-open style="margin-top:auto">Записаться на пробное</button></div>
+ <div class="mods">${l.mods.map((m,i)=>`<div class="mod"><span class="n">${i+1}</span>${ill(m.ill)}<h3>${esc(m.n)}</h3>${m.les?`<span class="les">${esc(m.les)}</span>`:''}<ul>${m.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div></div>`;
+}
+function garland(){const g=$('#garland');if(!snowActive()){g.innerHTML='';return}
+ const W=1440,n=24;let d='M0 6',b='';for(let i=0;i<=n;i++){const x=i*W/n;d+=` Q${x-W/n/2} ${i%2?22:30} ${x} 6`;}
+ for(let i=0;i<n;i++){const x=(i+.5)*W/n,y=i%2?16:20,c=['#ffc531','#E52521','#ffffff','#ffc531'][i%4];b+=`<circle cx="${x}" cy="${y}" r="10" fill="url(#glow)" class="bulb" style="animation-delay:${(i%5)*.4}s"/><circle cx="${x}" cy="${y}" r="5" fill="${c}" stroke="#d9a400" stroke-width="1"/>`}
+ g.innerHTML=`<svg viewBox="0 0 ${W} 34" preserveAspectRatio="none"><path d="${d}" stroke="#262628" stroke-width="1.5" fill="none"/>${b}</svg>`}
+let snowRaf=0;
+function startSnow(){const c=$('#snow'),x=c.getContext('2d');cancelAnimationFrame(snowRaf);
+ const on=snowActive()&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const fit=()=>{c.width=c.clientWidth*devicePixelRatio;c.height=c.clientHeight*devicePixelRatio};fit();
+ if(!on){x.clearRect(0,0,c.width,c.height);return}
+ const fl=Array.from({length:90},()=>({x:Math.random(),y:Math.random(),r:1+Math.random()*3,s:.3+Math.random()*.8,w:Math.random()*6}));
+ const tick=t=>{if(c.width!==c.clientWidth*devicePixelRatio)fit();x.clearRect(0,0,c.width,c.height);
+  for(const f of fl){f.y+=f.s/700;if(f.y>1)f.y=-.02;const px=(f.x+Math.sin(t/1500+f.w)*.01)*c.width,py=f.y*c.height;x.beginPath();x.arc(px,py,f.r*devicePixelRatio,0,7);x.fillStyle='rgba(180,190,210,.75)';x.fill()}
+  snowRaf=requestAnimationFrame(tick)};snowRaf=requestAnimationFrame(tick)}
+/* ---------- modal ---------- */
+function openModal(id){const live=S.mk.filter(m=>m.on).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));const sel=id?Number(id):(live[0]&&live[0].id);
+ $('#modal').innerHTML=`<div class="mhead"><svg viewBox="0 0 120 120" style="position:absolute;right:30px;top:-6px;width:130px;opacity:.95" aria-hidden="true">${ILL.mk()}</svg><button class="x" aria-label="Закрыть" data-close>${I('x')}</button><h2 id="mTitle">Записаться на мастер-класс</h2><p>Выберите занятие и оставьте телефон — мы перезвоним и подтвердим запись.</p></div>
+ <form class="mbody" id="mkForm" novalidate><div style="font-weight:800;margin-bottom:8px">1. Выберите мастер-класс</div>
+ <div class="pick">${live.map(m=>`<label><input type="radio" name="mk" value="${m.id}" ${m.id===sel?'checked':''}><span class="t">${esc(m.title)}<small>${dLong(m.date)}, ${esc(m.time)}</small></span><span class="price" style="font-size:16px">${rub(m.price)}</span></label>`).join('')}</div>
+ <div style="font-weight:800;margin-bottom:8px">2. Ваши контакты</div>
+ <div class="two"><div class="field"><label for="m1">Имя родителя</label><input id="m1" autocomplete="name" placeholder="Например, Анна"></div><div class="field"><label for="m2">Телефон</label><input id="m2" type="tel" autocomplete="tel" placeholder="+7 ___ ___-__-__"></div></div>
+ <div class="field"><label for="m3">Возраст ребёнка</label><select id="m3">${Array.from({length:12},(_,i)=>`<option>${i+6} лет</option>`).join('')}</select></div>
+ <label class="check"><input type="checkbox" id="m4"><span>Я согласен(на) на обработку персональных данных в соответствии с <a href="#contacts">политикой конфиденциальности</a></span></label>
+ <p id="mErr" style="color:var(--red2);font-weight:700;margin-bottom:10px" hidden>Заполните имя и телефон</p>
+ <button class="btn" style="width:100%" id="mBtn" disabled>Отправить заявку</button><p class="note" style="text-align:center">Или позвоните: ${esc(S.t.phone1)}</p></form>`;
+ $('#ov').classList.add('open');setTimeout(()=>{const f=$('#m1');f&&f.focus()},50)}
+function closeModal(){$('#ov').classList.remove('open')}
+function addApp(name,phone,what,age){S.apps.unshift({id:++nextId,d:new Date().toLocaleDateString('ru-RU',{day:'2-digit',month:'2-digit'})+' · '+new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}),name,phone,what,age,st:'new'})}
+function thanks(){$('#modal').innerHTML=`<button class="x" aria-label="Закрыть" data-close style="background:#f2f2f5;color:#141414">${I('x')}</button><div class="done"><div class="big">${I('ok')}</div><h2 style="font-size:28px">Заявка отправлена!</h2><p style="margin:12px 0 24px;color:var(--mut)">Мы перезвоним в ближайшее время. Заявка уже в админке и в Telegram-боте центра.</p><button class="btn" data-close>Отлично</button></div>`;$('#ov').classList.add('open')}
+/* ---------- admin ---------- */
+let logged=false,tab='home',filt='all',editMk=null,editLv='expert',dirty=false;
+const NAV=[['home','Главная','<path d="M3 11l9-7 9 7v9H3z"/>'],['apps','Заявки','<path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/>'],['mk','Мастер-классы','<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>'],['dirs','Направления','<circle cx="7" cy="7" r="3"/><circle cx="17" cy="7" r="3"/><circle cx="7" cy="17" r="3"/><circle cx="17" cy="17" r="3"/>'],['courses','Курсы и цены','<path d="M4 6l8-3 8 3-8 3z"/><path d="M4 12l8 3 8-3M4 18l8 3 8-3"/>'],['texts','Тексты на сайте','<path d="M4 6h16M4 12h10M4 18h14"/>'],['media','Логотип и картинки','<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>'],['contacts','Контакты и ссылки','<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>'],['settings','Настройки','<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>']];
+const nIco=p=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+const hint=t=>`<div class="hint"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><div>${t}</div></div>`;
+const fld=(id,lab,val,help='',type='text')=>`<div class="field"><label for="${id}">${lab}</label>${type==='area'?`<textarea id="${id}">${esc(val)}</textarea>`:`<input id="${id}" type="${type}" value="${esc(val)}">`}${help?`<span class="fhelp">${help}</span>`:''}</div>`;
+function toast(t){const e=$('#toast');$('span',e).textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2600)}
+function confirmBox(title,text,yes,fn){$('#cfmBody').innerHTML=`<div class="big" style="width:76px;height:76px;border-radius:50%;background:#fff1f0;color:var(--red);display:grid;place-items:center;margin:10px auto 14px">${nIco('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>')}</div><h2 style="font-size:24px">${esc(title)}</h2><p>${esc(text)}</p><div class="row"><button class="abtn" id="cNo" style="min-height:56px">Нет, оставить</button><button class="btn" id="cYes">${esc(yes)}</button></div>`;
+ $('#cfm').classList.add('open');$('#cNo').onclick=()=>$('#cfm').classList.remove('open');$('#cYes').onclick=()=>{$('#cfm').classList.remove('open');fn()};$('#cNo').focus()}
+function renderAdmin(){const A=$('#admin');
+ if(!logged){A.innerHTML=`<div class="login"><form class="card" id="loginF"><img src="${esc(S.logo)}" alt="Логотип УчиЗнай"><h1 style="font-size:26px;margin-bottom:6px">Вход в админ-панель</h1><p style="color:var(--mut);margin-bottom:22px">Управление сайтом УчиЗнай</p>
+ <div class="field"><label for="lg1">Номер телефона</label><input id="lg1" type="tel" autocomplete="username" placeholder="+7 ___ ___-__-__"></div>
+ <div class="field"><label for="lg2">Пароль</label><input id="lg2" type="password" autocomplete="current-password" placeholder="••••••••"></div>
+ <button class="btn" style="width:100%;margin-top:6px">Войти</button><p class="note">В макете вход открывается без проверки. На сайте пароль будет проверяться на сервере.</p></form></div>`;return}
+ const newCnt=S.apps.filter(a=>a.st==='new').length;
+ A.innerHTML=`<div class="adm"><aside class="side"><div class="logo"><img src="${esc(S.logo)}" alt="" style="width:46px;height:46px;border-radius:50%;object-fit:cover"><span class="wm" style="font-size:19px">УЧИ<b>ЗНАЙ</b></span></div>
+ ${NAV.map(([k,l,p])=>`<button data-nav="${k}" aria-current="${tab===k}">${nIco(p)}${l}${k==='apps'&&newCnt?`<span class="cnt">${newCnt}</span>`:''}</button>`).join('')}
+ <button data-nav="out" style="margin-top:auto">${nIco('<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h11"/>')}Выйти</button></aside><main class="main" id="amain">${VIEWS[tab]()}</main></div>`}
+const VIEWS={
+ home(){const live=S.mk.filter(m=>m.on).length,days=[3,5,2,6,4,8,5,9,7,4,6,10,8,12],mx=Math.max(...days);
+  return `<div class="top"><div><h1>Здравствуйте!</h1><p>Вот что происходит на сайте сегодня.</p></div><a class="btn ghost" href="#site">Открыть сайт</a></div>
+  <div class="tiles"><div class="tile">Новые заявки<b style="color:var(--red)">${S.apps.filter(a=>a.st==='new').length}</b><small>ждут звонка</small></div><div class="tile">Заявок всего<b>${S.apps.length}</b><small>в списке</small></div><div class="tile">Мастер-классов<b>${live}</b><small>показано на сайте</small></div></div>
+  <div class="grid2"><div class="box"><h3>Заявки за 2 недели</h3><div class="bars">${days.map(v=>`<div style="height:${v/mx*100}%" title="${v} заявок"></div>`).join('')}</div><div class="bl">${days.map((_,i)=>`<span>${i%2?'':(22+i)%31||31}</span>`).join('')}</div><p class="note">Пример данных для макета — на сайте график строится из настоящих заявок.</p></div>
+  <div class="box"><h3>Быстрые действия</h3><div class="qa"><button class="btn" data-go="mk-new">${nIco('<path d="M12 5v14M5 12h14"/>')}Добавить мастер-класс</button><button class="btn dark" data-go="apps">${nIco('<path d="M4 4h16v16H4z"/>')}Посмотреть заявки</button><button class="btn ghost" data-go="texts">${nIco('<path d="M4 6h16M4 12h10"/>')}Изменить тексты</button></div></div></div>`},
+ apps(){const L={new:'Новая',work:'В работе',ok:'Записан(а)',no:'Отказ'},list=S.apps.filter(a=>filt==='all'||a.st===filt);
+  return `<div class="top"><div><h1>Заявки</h1><p>Все заявки с сайта. Они же приходят в Telegram-бот.</p></div></div>${hint('Позвоните родителю и поменяйте <b>статус</b>: «В работе» → «Записан(а)». Новые заявки отмечены красным.')}
+  <div class="filters">${[['all','Все'],['new','Новые'],['work','В работе'],['ok','Записаны'],['no','Отказ']].map(([k,l])=>`<button class="fb" data-f="${k}" aria-pressed="${filt===k}">${l}</button>`).join('')}</div>
+  <div class="apps">${list.length?list.map(a=>`<div class="app"><div class="when">${esc(a.d)}</div><div class="who"><b>${esc(a.name)}${a.st==='new'?'<span class="nw">новая</span>':''}</b><a href="tel:${esc(a.phone)}">${esc(a.phone)}</a></div><div>${esc(a.what)}<div class="fhelp">Ребёнку: ${esc(a.age)}</div></div><select aria-label="Статус заявки" data-st="${a.id}" class="st-${a.st}">${Object.entries(L).map(([k,l])=>`<option value="${k}" ${a.st===k?'selected':''}>${l}</option>`).join('')}</select></div>`).join(''):'<div class="box">Здесь пока пусто.</div>'}</div><p class="note">Телефоны в примере скрыты. Попробуйте записаться на сайте — заявка появится здесь.</p>`},
+ mk(){if(editMk)return mkEditor();
+  return `<div class="top"><div><h1>Мастер-классы</h1><p>То, что видят родители в блоке «Ближайшие мастер-классы».</p></div><button class="btn" data-go="mk-new">${nIco('<path d="M12 5v14M5 12h14"/>')}Добавить мастер-класс</button></div>${hint('Прошедшие мастер-классы можно <b>скрыть</b> — они пропадут с сайта, но останутся здесь.')}
+  <div class="alist">${S.mk.map(m=>`<div class="ai ${m.on?'':'off'}"><div class="thumb" style="background:${BG[m.ill]||'#FFF0EE'}">${m.img?`<img src="${esc(m.img)}" alt="">`:ill(m.ill)}</div><div class="t"><b>${esc(m.title)}</b><span>${dLong(m.date)}, ${esc(m.time)} · ${rub(m.price)}${m.on?'':' · скрыт'}</span></div><div class="acts"><button class="abtn" data-mke="${m.id}">${nIco('<path d="M4 20h4L20 8l-4-4L4 16z"/>')}Изменить</button><button class="abtn" data-mkh="${m.id}">${m.on?'Скрыть':'Показать'}</button><button class="abtn del" data-mkd="${m.id}">Удалить</button></div></div>`).join('')}</div>`},
+ dirs(){return `<div class="top"><div><h1>Направления</h1><p>Карточки в блоке «Чему мы учим».</p></div><button class="btn" data-dadd>${nIco('<path d="M12 5v14M5 12h14"/>')}Добавить направление</button></div>${hint('Нажмите на название или описание и просто печатайте — сайт обновится сразу. Переключатель справа прячет карточку.')}
+  ${S.dirs.map((d,i)=>`<div class="mrow"><div style="background:${BG[d.ill]||'#f4f4f7'};border-radius:18px">${ill(d.ill)}</div><div>${fld('dn'+i,'Название',d.name)}${fld('dd'+i,'Короткое описание',d.desc)}</div><div class="acts"><label class="switch" title="Показывать на сайте"><input type="checkbox" data-don="${i}" ${d.on?'checked':''} aria-label="Показывать на сайте"><i></i></label><button class="abtn del" data-ddel="${i}">Удалить</button></div></div>`).join('')}`},
+ courses(){const l=S.lv.find(x=>x.id===editLv);
+  return `<div class="top"><div><h1>Курсы и цены</h1><p>Программирование: уровни, модули и стоимость.</p></div><a class="btn ghost" href="#code" data-tosite>Посмотреть на сайте</a></div>${hint('Выберите уровень, впишите возраст и цену. Модули можно добавлять, удалять и менять местами стрелками.')}
+  <div class="ctabs">${S.lv.map(x=>`<button class="fb" data-lv2="${x.id}" aria-pressed="${x.id===editLv}">${esc(x.name)}</button>`).join('')}</div>
+  <div class="box" style="margin-bottom:14px"><div class="two">${fld('lvAge','Возраст','' + l.age,'Например: 10–12 лет')}${fld('lvPrice','Стоимость','' + l.price,'Например: 5 900 ₽ в месяц')}</div>${fld('lvAbout','Описание уровня',l.about,'','area')}</div>
+  ${l.mods.map((m,i)=>`<div class="mrow"><div>${ill(m.ill)}</div><div>${fld('mn'+i,'Модуль '+(i+1),m.n)}${fld('ml'+i,'Сколько уроков',m.les,'Можно оставить пустым')}${fld('mi'+i,'Что изучим (каждый пункт с новой строки)',m.items.join('\n'),'','area')}<div class="fhelp">Картинка модуля:</div><div class="ills">${Object.keys(ILL).filter(k=>!BG[k]||['code','cube','design','elec','arduino'].includes(k)).map(k=>`<button data-mill="${i}:${k}" aria-pressed="${m.ill===k}" aria-label="${k}">${ill(k)}</button>`).join('')}</div></div><div class="acts"><button class="abtn" data-mup="${i}" aria-label="Выше">↑ Выше</button><button class="abtn" data-mdn="${i}" aria-label="Ниже">↓ Ниже</button><button class="abtn del" data-mdel="${i}">Удалить</button></div></div>`).join('')}
+  <button class="btn dark" data-madd>${nIco('<path d="M12 5v14M5 12h14"/>')}Добавить модуль</button>`},
+ texts(){const T=[['heroTitle','Главный заголовок','Слова в &lt;em&gt;…&lt;/em&gt; станут красными'],['heroLead','Подзаголовок',''],['heroSub','Текст под заголовком',''],['mkTitle','Заголовок блока мастер-классов',''],['dirsTitle','Заголовок блока направлений',''],['dirsSub','Пояснение к направлениям',''],['quote','Цитата в блоке «О нас»',''],['formTitle','Заголовок формы записи','']];
+  return `<div class="top"><div><h1>Тексты на сайте</h1><p>Меняйте слова — справа сразу видно, как это выглядит.</p></div></div>${hint('Изменения видны в предпросмотре сразу. Когда всё нравится — нажмите <b>«Сохранить»</b>.')}
+  <div class="edit"><div class="box">${T.map(([k,l,h])=>fld('tx_'+k,l,S.t[k],h,(S.t[k]||'').length>60?'area':'text')).join('')}<div class="box" style="background:#f7f7f9"><h3>Отзывы, преподаватели, вопросы</h3><p class="fhelp">В рабочей версии здесь будут списки с кнопкой «+ Добавить»: отзыв (имя, текст, фото), преподаватель (фото, имя, направление), вопрос–ответ.</p></div></div>
+  <div class="pvw"><div class="lbl">${nIco('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>')}Предпросмотр главного экрана</div><div class="mini"><div class="clip"><div class="in"><div class="hero" style="padding:20px 0"><div class="wrap" id="miniHero" style="grid-template-columns:1.05fr 1fr;display:grid;gap:30px;align-items:center">${heroHTML()}</div></div></div></div></div>
+  <div class="savebar"><button class="btn" data-save>${nIco('<path d="M4 12l5 5L20 6"/>')}Сохранить</button></div></div></div>`},
+ media(){return `<div class="top"><div><h1>Логотип и картинки</h1><p>Поменяйте логотип в одном месте — он обновится везде.</p></div></div>${hint('Логотип стоит в шапке сайта, в подвале, во вкладке браузера и на странице входа. Загрузите картинку — и всё обновится сразу.')}
+  <div class="grid2"><div class="box"><h3>Логотип</h3><div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap"><img src="${esc(S.logo)}" alt="Текущий логотип" style="width:140px;height:140px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px var(--red)"><label class="drop" style="flex:1">${nIco('<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>')}<br>Нажмите, чтобы выбрать новый логотип<br><span class="fhelp">PNG или JPG, лучше квадратный</span><input type="file" accept="image/*" id="logoIn"></label></div></div>
+  <div class="box"><h3>Где он показывается</h3><div style="display:flex;align-items:center;gap:10px;padding:14px;border:2px solid var(--line);border-radius:16px;margin-bottom:10px"><img src="${esc(S.logo)}" alt="" style="width:40px;height:40px;border-radius:50%;object-fit:cover"><span class="wm" style="font-size:18px">УЧИ<b>ЗНАЙ</b></span><span class="fhelp" style="margin-left:auto">шапка</span></div><div style="display:flex;align-items:center;gap:10px;padding:14px;background:var(--ink);color:#fff;border-radius:16px"><img src="${esc(S.logo)}" alt="" style="width:40px;height:40px;border-radius:50%;object-fit:cover"><span class="wm" style="font-size:18px">УЧИ<b>ЗНАЙ</b></span><span style="margin-left:auto;opacity:.7;font-size:15px">подвал</span></div></div></div>
+  <div class="box" style="margin-top:16px"><h3>Картинки на сайте</h3><p class="fhelp" style="margin-bottom:12px">Фото преподавателей, галерея «Жизнь центра», картинка главного экрана. Нажмите на место и выберите фото с компьютера или телефона.</p><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px">${['Главный экран','Галерея 1','Галерея 2','Галерея 3','Преподаватель 1','Преподаватель 2'].map(t=>`<label class="drop" style="padding:16px 10px;font-size:15px">${nIco('<path d="M12 5v14M5 12h14"/>')}<br>${t}<input type="file" accept="image/*" data-gimg></label>`).join('')}</div></div>`},
+ contacts(){return `<div class="top"><div><h1>Контакты и ссылки</h1><p>Телефоны и мессенджеры по всему сайту.</p></div></div>${hint('Главный телефон показывается в шапке и в кнопке «Позвонить». Для Telegram пишите имя без @.')}
+  <div class="edit"><div class="box">${fld('c_phone1','Главный телефон',S.t.phone1,'Для записи — в шапке сайта','tel')}${fld('c_phone2','Второй телефон',S.t.phone2,'','tel')}${fld('c_tg','Telegram для связи',S.t.tg,'Сейчас: t.me/'+esc(S.t.tg))}${fld('c_channel','Telegram-канал',S.t.channel,'Сейчас: t.me/'+esc(S.t.channel))}${fld('c_max','Ссылка на Max',S.t.max,'Вставьте ссылку из приложения Max')}${fld('c_insta','Instagram',S.t.insta,'')}${fld('c_addr','Адрес',S.t.addr,'','area')}</div>
+  <div class="pvw"><div class="lbl">Так это выглядит на сайте</div><div style="background:var(--red);border-radius:24px;padding:16px" class="clist" id="miniC"></div><div class="savebar" style="position:static"><button class="btn" data-save>${nIco('<path d="M4 12l5 5L20 6"/>')}Сохранить</button></div></div></div>`},
+ settings(){return `<div class="top"><div><h1>Настройки</h1><p>Зимнее оформление, окно записи, уведомления и поиск.</p></div></div>
+  <div class="tgl"><div><b>Снег и гирлянда</b><span>Идёт снег с ${S.snow.from.split('-').reverse().join('.')} по ${S.snow.to.split('-').reverse().join('.')} — каждый год сам. Сейчас: ${snowActive()?'идёт':'не идёт'}.</span></div><label class="switch"><input type="checkbox" id="setSnow" ${S.snow.on?'checked':''} aria-label="Снег на сайте"><i></i></label></div>
+  <div class="tgl"><div><b>Окно «Записаться» при входе на сайт</b><span>Через 3 секунды после открытия сайта, один раз за визит.</span></div><label class="switch"><input type="checkbox" id="setPop" ${S.popup?'checked':''} aria-label="Окно записи при входе"><i></i></label></div>
+  <div class="box" style="margin-bottom:12px"><h3>Уведомления в Telegram</h3><p class="fhelp" style="margin-bottom:12px">Каждая заявка придёт сообщением в Telegram. Бот уже подключён на сервере — укажите, кому присылать.</p>${fld('setChat','Кому присылать заявки (Chat ID)',S.tgChat,'Напишите боту /start — он сам покажет ваш номер чата')}<div style="background:#f7f7f9;border-radius:16px;padding:14px;font-size:15px;margin-bottom:12px"><b>Пример сообщения:</b><br>🔔 Новая заявка с сайта<br>Мастер-класс: «Музыкальный снеговик», 6 декабря 16:00<br>Родитель: Анна · +7 9•• •••-••-12 · ребёнку 8 лет</div><button class="abtn" data-test>Отправить тестовое сообщение</button></div>
+  <div class="box"><h3>Поиск Яндекс и Google</h3>${fld('seoT','Название сайта в поиске',S.seo.title)}${fld('seoD','Описание в поиске',S.seo.desc,'','area')}<div style="border:2px solid var(--line);border-radius:16px;padding:14px"><div style="color:#1a0dab;font-size:19px" id="seoPT">${esc(S.seo.title)}</div><div style="color:#006621;font-size:14px">uchiznay.ru</div><div style="font-size:15px;color:#545454" id="seoPD">${esc(S.seo.desc)}</div></div><div class="savebar" style="position:static"><button class="btn" data-save>Сохранить</button></div></div>`}
+};
+function mkEditor(){const m=editMk;const ills=['coin','snowman','ornament','candle','gnome','gnomeLight','cookie','sheep','elec','arduino','mk','design','sketch','cube','math','code'];
+ return `<div class="top"><div><h1>${m.id?'Изменить мастер-класс':'Новый мастер-класс'}</h1><p>Заполните поля — справа видно карточку, как на сайте.</p></div><button class="abtn" data-mkback>← Назад к списку</button></div>
+ <div class="edit"><div class="box">${fld('e_title','Название',m.title,'Например: Электроника «Музыкальный снеговик»')}<div class="two">${fld('e_date','Дата',m.date,'','date')}${fld('e_time','Время',m.time,'','time')}</div>${fld('e_price','Цена, ₽',m.price,'','number')}${fld('e_desc','Описание (1–2 предложения)',m.desc,'','area')}
+ <div class="field"><label>Картинка для карточки</label><label class="drop">${nIco('<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>')}<br>Загрузить фото<br><span class="fhelp">или выберите готовую картинку ниже</span><input type="file" accept="image/*" id="e_img"></label><div class="ills">${ills.map(k=>`<button data-eill="${k}" aria-pressed="${!m.img&&m.ill===k}" aria-label="${k}">${ill(k)}</button>`).join('')}</div></div></div>
+ <div class="pvw"><div class="lbl">Предпросмотр карточки</div><div style="background:var(--red);padding:20px;border-radius:24px" id="eprev">${mkCard(m)}</div>
+ <div class="savebar" style="position:static"><button class="abtn" data-mkback>Отмена</button><button class="btn" data-mksave>${nIco('<path d="M4 12l5 5L20 6"/>')}Сохранить и показать на сайте</button></div></div></div>`}
+function miniC(){const c=$('#miniC');if(c)c.innerHTML=`<div class="ci">${I('phone')} ${esc(S.t.phone1)}</div><div class="ci">${I('tg')} @${esc(S.t.tg)}</div><div class="ci">${I('chat')} t.me/${esc(S.t.channel)}</div><div class="ci">${I('chat')} Max ${S.t.max?'✓':'— нет ссылки'}</div>`}
+/* ---------- routing & events ---------- */
+function route(){const a=location.hash==='#admin';$('#site').style.display=a?'none':'';$('#admin').style.display=a?'block':'none';$('#swS').classList.toggle('on',!a);$('#swA').classList.toggle('on',a);
+ if(a){renderAdmin();miniC();window.scrollTo(0,0)}else{renderSite()}}
+addEventListener('hashchange',()=>{if(['#site','#admin'].includes(location.hash)||location.hash==='')route()});
+document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t)return;
+ if(t.matches('[data-open]')){e.preventDefault();openModal(t.dataset.open);return}
+ if(t.matches('[data-close]')){closeModal();return}
+ if(t.id==='burger'){const o=$('#mnav').classList.toggle('open');t.setAttribute('aria-expanded',o);return}
+ if(t.closest('#mnav')&&t.tagName==='A')$('#mnav').classList.remove('open');
+ if(t.dataset.scroll){$('#mks').scrollBy({left:Number(t.dataset.scroll)*310,behavior:'smooth'});return}
+ if(t.dataset.lv){curLv=t.dataset.lv;renderLevels();return}
+ if(t.dataset.dir){if(t.dataset.dir==='code'){location.hash='code'}else{$('#tf3').value=S.dirs.find(d=>d.id===t.dataset.dir).name;$('#contacts').scrollIntoView()}return}
+ if(t.dataset.tosite!==undefined){e.preventDefault();location.hash='site';setTimeout(()=>$('#code').scrollIntoView(),60);return}
+ if(t.dataset.nav){if(t.dataset.nav==='out'){logged=false;renderAdmin();return}tab=t.dataset.nav;editMk=null;renderAdmin();miniC();return}
+ if(t.dataset.go){if(t.dataset.go==='mk-new'){tab='mk';editMk={id:0,title:'',date:'2026-12-27',time:'12:00',price:900,desc:'',ill:'mk',on:true}}else tab=t.dataset.go;renderAdmin();return}
+ if(t.dataset.f){filt=t.dataset.f;renderAdmin();return}
+ if(t.dataset.mke){editMk={...S.mk.find(m=>m.id==t.dataset.mke)};renderAdmin();return}
+ if(t.matches('[data-mkback]')){editMk=null;renderAdmin();return}
+ if(t.dataset.mkh){const m=S.mk.find(m=>m.id==t.dataset.mkh);m.on=!m.on;renderAdmin();toast(m.on?'Мастер-класс снова на сайте':'Мастер-класс скрыт с сайта');return}
+ if(t.dataset.mkd){const m=S.mk.find(m=>m.id==t.dataset.mkd);confirmBox('Удалить мастер-класс?','«'+m.title+'» исчезнет с сайта навсегда. Если он просто прошёл — лучше нажмите «Скрыть».','Да, удалить',()=>{S.mk=S.mk.filter(x=>x!==m);renderAdmin();toast('Мастер-класс удалён')});return}
+ if(t.dataset.eill){editMk.ill=t.dataset.eill;editMk.img='';renderAdmin();return}
+ if(t.matches('[data-mksave]')){if(!editMk.title.trim()){toast('Впишите название');$('#e_title').focus();return}if(editMk.id){const i=S.mk.findIndex(m=>m.id===editMk.id);S.mk[i]=editMk}else{editMk.id=++nextId;S.mk.push(editMk)}editMk=null;renderAdmin();toast('Сохранено! Мастер-класс на сайте');return}
+ if(t.dataset.ddel){const i=+t.dataset.ddel;confirmBox('Удалить направление?','«'+S.dirs[i].name+'» пропадёт с сайта. Можно просто выключить переключатель.','Да, удалить',()=>{S.dirs.splice(i,1);renderAdmin();toast('Направление удалено')});return}
+ if(t.matches('[data-dadd]')){S.dirs.push({id:'d'+(++nextId),name:'Новое направление',desc:'Короткое описание',ill:'mk',on:true});renderAdmin();toast('Добавлено — впишите название');return}
+ if(t.dataset.lv2){editLv=t.dataset.lv2;renderAdmin();return}
+ const L=S.lv.find(x=>x.id===editLv);
+ if(t.dataset.mill){const [i,k]=t.dataset.mill.split(':');L.mods[i].ill=k;renderAdmin();return}
+ if(t.dataset.mup||t.dataset.mdn){const i=+(t.dataset.mup||t.dataset.mdn),j=t.dataset.mup?i-1:i+1;if(j<0||j>=L.mods.length)return;[L.mods[i],L.mods[j]]=[L.mods[j],L.mods[i]];renderAdmin();return}
+ if(t.dataset.mdel){const i=+t.dataset.mdel;confirmBox('Удалить модуль?','«'+L.mods[i].n+'» пропадёт из программы '+L.name+'.','Да, удалить',()=>{L.mods.splice(i,1);renderAdmin();toast('Модуль удалён')});return}
+ if(t.matches('[data-madd]')){L.mods.push({n:'Новый модуль',ill:'soon',les:'',items:['Что изучим']});renderAdmin();toast('Модуль добавлен внизу');return}
+ if(t.matches('[data-save]')){toast('Сохранено! Изменения уже на сайте');return}
+ if(t.matches('[data-test]')){toast(S.tgChat?'Тестовое сообщение отправлено':'Сначала укажите Chat ID');return}
+});
+document.addEventListener('input',e=>{const t=e.target,id=t.id||'';
+ if(id==='m4'||id==='tf5'){(id==='m4'?$('#mBtn'):$('#tfBtn')).disabled=!t.checked}
+ if(id.startsWith('tx_')){S.t[id.slice(3)]=t.value;const mh=$('#miniHero');if(mh)mh.innerHTML=heroHTML()}
+ if(id.startsWith('c_')){S.t[id.slice(2)]=t.value.replace(/^@/,'');miniC()}
+ if(/^d[nd]\d+$/.test(id)){S.dirs[+id.slice(2)][id[1]==='n'?'name':'desc']=t.value}
+ if(id==='lvAge'||id==='lvPrice'||id==='lvAbout'){S.lv.find(x=>x.id===editLv)[{lvAge:'age',lvPrice:'price',lvAbout:'about'}[id]]=t.value}
+ if(/^m[nli]\d+$/.test(id)){const m=S.lv.find(x=>x.id===editLv).mods[+id.slice(2)];if(id[1]==='n')m.n=t.value;else if(id[1]==='l')m.les=t.value;else m.items=t.value.split('\n').filter(Boolean)}
+ if(id.startsWith('e_')&&id!=='e_img'&&editMk){const k=id.slice(2);editMk[k]=k==='price'?Number(t.value):t.value;$('#eprev').innerHTML=mkCard(editMk)}
+ if(id==='setChat')S.tgChat=t.value;
+ if(id==='seoT'){S.seo.title=t.value;$('#seoPT').textContent=t.value}if(id==='seoD'){S.seo.desc=t.value;$('#seoPD').textContent=t.value}
+});
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.dataset.st){S.apps.find(a=>a.id==t.dataset.st).st=t.value;renderAdmin();toast('Статус изменён');return}
+ if(t.dataset.don!==undefined){S.dirs[+t.dataset.don].on=t.checked;toast(t.checked?'Направление показано на сайте':'Направление скрыто');return}
+ if(t.id==='setSnow'){S.snow.on=t.checked;renderAdmin();toast(t.checked?'Снег включён':'Снег выключен');return}
+ if(t.id==='setPop'){S.popup=t.checked;toast('Сохранено');return}
+ if(t.type==='file'&&t.files[0]){const u=URL.createObjectURL(t.files[0]);
+  if(t.id==='logoIn'){S.logo=u;renderAdmin();toast('Логотип обновлён везде')}
+  else if(t.id==='e_img'){editMk.img=u;$('#eprev').innerHTML=mkCard(editMk);toast('Фото загружено')}
+  else{const l=t.closest('label');l.style.background=`center/cover url(${u})`;l.style.color='#fff';toast('Картинка загружена')}}
+});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
+ if(f.id==='loginF'){logged=true;renderAdmin();return}
+ if(f.id==='mkForm'){const n=$('#m1').value.trim(),p=$('#m2').value.trim();if(!n||!p){$('#mErr').hidden=false;return}const m=S.mk.find(x=>x.id==(f.mk.value));addApp(n,p,'МК «'+(m?m.title:'')+'», '+(m?dLong(m.date):''),$('#m3').value);thanks();return}
+ if(f.id==='trialForm'){const n=$('#tf1').value.trim(),p=$('#tf2').value.trim();if(!n||!p){toast('Заполните имя и телефон');return}addApp(n,p,'Пробное: '+$('#tf3').value,$('#tf4').value);f.reset();$('#tfBtn').disabled=true;thanks()}
+});
+$('#ov').addEventListener('click',e=>{if(e.target.id==='ov')closeModal()});
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();$('#cfm').classList.remove('open')}});
+addEventListener('resize',()=>{if(location.hash!=='#admin')startSnow()});
+route();
+let popped=false;try{popped=sessionStorage.getItem('uzPop')==='1'}catch(_){}
+setTimeout(()=>{if(S.popup&&!popped&&location.hash!=='#admin'&&!$('#ov').classList.contains('open')){openModal();try{sessionStorage.setItem('uzPop','1')}catch(_){}}},3000);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+/* Анимации иллюстраций */
+
+.rb{display:block;overflow:visible}
+.rb .rb-float{animation:rb-float 3.6s ease-in-out infinite}
+.rb .rb-shadow{transform-box:view-box;transform-origin:210px 452px;animation:rb-shadow 3.6s ease-in-out infinite}
+.rb .rb-wave{transform-box:view-box;transform-origin:140px 282px;animation:rb-wave 1.6s ease-in-out infinite}
+.rb .rb-eyes{transform-box:view-box;transform-origin:210px 152px;animation:rb-blink 4.2s infinite}
+.rb .rb-ant{transform-box:view-box;transform-origin:210px 80px;animation:rb-ant 2.4s ease-in-out infinite}
+.rb .rb-bulb{animation:rb-glow 1.2s ease-in-out infinite}
+.rb .rb-orbit{transform-box:view-box;transform-origin:210px 250px;animation:rb-spin 40s linear infinite}
+.rb .rb-cube{transform-box:view-box;transform-origin:330px 350px;animation:rb-tilt 3s ease-in-out infinite}
+.rb .rb-bubble{transform-box:view-box;transform-origin:62px 120px;animation:rb-pop 3.6s ease-in-out infinite}
+.rb .rb-sp{transform-box:fill-box;transform-origin:center;animation:rb-twinkle 2.2s ease-in-out infinite}
+.rb .rb-sp:nth-of-type(2){animation-delay:.6s}.rb .rb-sp:nth-of-type(3){animation-delay:1.1s}.rb .rb-sp:nth-of-type(4){animation-delay:1.6s}
+@keyframes rb-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes rb-shadow{0%,100%{transform:scaleX(1);opacity:.16}50%{transform:scaleX(.82);opacity:.09}}
+@keyframes rb-wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-24deg)}}
+@keyframes rb-blink{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.08)}}
+@keyframes rb-ant{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@keyframes rb-glow{0%,100%{opacity:1}50%{opacity:.5}}
+@keyframes rb-spin{to{transform:rotate(360deg)}}
+@keyframes rb-tilt{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(6deg)}}
+@keyframes rb-pop{0%,100%{transform:scale(1)}50%{transform:scale(1.06) translateY(-4px)}}
+@keyframes rb-twinkle{0%,100%{transform:scale(.55);opacity:.35}50%{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.rb *{animation:none!important}}
+
+.fir{display:block;pointer-events:none;overflow:visible}
+.fir .bb{transform-box:fill-box;transform-origin:50% 0;animation:bb-swing 3.4s ease-in-out infinite}
+.fir .bb:nth-of-type(2n){animation-duration:4.1s;animation-delay:-1.2s}
+.fir .bb:nth-of-type(3n){animation-duration:3s;animation-delay:-2s}
+.fir .tw{animation:tw 1.8s ease-in-out infinite}
+@keyframes bb-swing{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@keyframes tw{0%,100%{opacity:.3}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.fir .bb,.fir .tw{animation:none}}
